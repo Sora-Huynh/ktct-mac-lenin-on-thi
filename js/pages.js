@@ -110,6 +110,8 @@ export function chapter(view, n, tab, target) {
       <h2><span class="n">${s.no}</span>${esc(s.title)} ${w ? `<span class="chip bad">bạn đang sai ${w} câu</span>` : ''}</h2>
       ${s.keys.length ? `<div class="keys"><div class="t">Ý chính</div><ul>${s.keys.map(k => `<li>${k}</li>`).join('')}</ul></div>` : ''}
       <div class="body">${s.body}</div>
+      ${s.add && s.add.length ? `<div class="add"><div class="t">Bổ sung</div><ul>${s.add.map(k => `<li>${k}</li>`).join('')}</ul></div>` : ''}
+      ${s.traps && s.traps.length ? `<div class="traps"><div class="t">Bẫy hay gặp trong đề</div>${s.traps.map(([w, r]) => `<div class="trap"><p class="w"><b>Sai:</b> ${w}</p><p class="r"><b>Đúng:</b> ${r}</p></div>`).join('')}</div>` : ''}
       ${s.id.endsWith('-tt') ? '' : `<div class="sfoot">
         ${cnt ? `<button class="btn sm" data-drill="${s.id}">Luyện câu hỏi mục này${typeof cnt === 'number' ? ` (${cnt})` : ''}</button>` : ''}
         ${s.id === 'c3-13' ? `<a class="btn ghost sm" href="#bai-tinh">Mở trang bài tính</a>` : ''}

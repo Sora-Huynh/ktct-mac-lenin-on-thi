@@ -4,11 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ôn thi KTCT Mác-Lênin</title>
-<meta name="claude:search" content="Website ôn thi cuối kỳ môn Kinh tế chính trị Mác-Lênin: lý thuyết 6 chương chia theo mục với ý chính được tô đậm, quiz ôn tập theo chương, kiểm tra theo chủ đề và đề thi thử 40 câu 50 phút có tính giờ. Sau khi làm bài, trang gợi ý mục cần học lại kèm liên kết tới đúng phần lý thuyết, lưu câu sai và tổng hợp các ý hay nhầm. Giao diện nền trắng, dải đỏ đậm và điểm nhấn vàng, giống một sổ ôn thi trắc nghiệm.">
+<meta name="claude:search" content="Website ôn thi cuối kỳ môn Kinh tế chính trị Mác-Lênin: lý thuyết 6 chương chia theo mục với ý chính được tô đậm, quiz ôn tập theo chương, kiểm tra theo chủ đề và đề thi thử 40 câu 50 phút có tính giờ. Sau khi làm bài, trang gợi ý mục cần học lại kèm liên kết tới đúng phần lý thuyết, lưu câu sai và tổng hợp các ý hay nhầm. Giao diện tông giấy ngà dịu mắt, có chế độ tối, điểm nhấn đỏ gạch nhạt; có hộp bổ sung kiến thức và bẫy hay gặp trong đề.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap">
 <link rel="stylesheet" href="css/style.css">
+<script>try{const t=localStorage.getItem('ktct_theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body>
 <header class="top">
@@ -19,6 +20,7 @@
       <a href="#kiem-tra" data-r="kiem-tra">Kiểm tra</a>
       <a href="#so-tay" data-r="so-tay">Sổ câu sai</a>
     </nav>
+    <button class="themebtn" id="themebtn" type="button" aria-label="Đổi giao diện sáng/tối">◐ Sáng/Tối</button>
   </div>
 </header>
 <main id="view" class="wrap" aria-live="polite">
@@ -27,6 +29,9 @@
 <footer class="foot wrap">
   <p>Tài liệu ôn tập cá nhân. Tiến độ và câu sai chỉ lưu trong trình duyệt này.</p>
 </footer>
+<script>
+document.getElementById('themebtn').onclick=()=>{const r=document.documentElement;const dark=r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;r.dataset.theme=dark?'light':'dark';try{localStorage.setItem('ktct_theme',r.dataset.theme)}catch(e){}};
+</script>
 <script type="module" src="js/app.js"></script>
 </body>
 </html>
