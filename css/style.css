@@ -192,3 +192,18 @@ details.tree summary::-webkit-details-marker{display:none}
 .trap .r b{color:var(--ok)}
 .themebtn{background:transparent;border:1px solid var(--line);color:var(--mute);border-radius:8px;min-height:36px;padding:4px 10px;cursor:pointer;font-weight:600;font-size:14px}
 .themebtn:hover{color:var(--ink);background:var(--paper)}
+/* video lectures */
+.vwrap{display:grid;gap:18px;grid-template-columns:minmax(0,1fr) 320px;align-items:start}
+.vmain video{width:100%;aspect-ratio:16/9;background:#000;border-radius:12px;display:block}
+.vside{padding:12px;position:sticky;top:76px}
+.vside .t{padding:4px 6px 10px}
+.vlist{max-height:min(70vh,620px);overflow-y:auto;display:flex;flex-direction:column;gap:2px}
+.vmark{display:flex;gap:10px;text-align:left;background:none;border:0;border-radius:8px;padding:8px;cursor:pointer;color:var(--ink);font:inherit;font-size:14px;line-height:1.35}
+.vmark.sub{padding-left:22px;font-size:13.5px;color:var(--mute)}
+.vmark:hover{background:var(--tint)}
+.vmark.on{background:var(--tint);color:var(--red);font-weight:700}
+.vmark .tm{flex:0 0 auto;min-width:44px;font-variant-numeric:tabular-nums;color:var(--mute);font-weight:600}
+.vcard{display:flex;flex-direction:column;gap:6px;text-decoration:none;color:var(--ink)}
+.vcard:hover{border-color:var(--red)}
+select{font:inherit;padding:4px 6px;border-radius:6px;border:1px solid var(--line);background:var(--paper);color:var(--ink)}
+@media (max-width:900px){.vwrap{grid-template-columns:1fr}.vside{position:static}.vlist{max-height:340px}}

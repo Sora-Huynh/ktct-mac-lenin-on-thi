@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap">
-<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/style.css?v=5">
 <script>try{const t=localStorage.getItem('ktct_theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body>
@@ -17,6 +17,7 @@
     <a class="brand" href="#trang-chu"><span class="star" aria-hidden="true">★</span> KTCT Mác-Lênin</a>
     <nav class="nav" id="nav">
       <a href="#on-tap" data-r="on-tap">Ôn tập</a>
+      <a href="#video" data-r="video">Video</a>
       <a href="#kiem-tra" data-r="kiem-tra">Kiểm tra</a>
       <a href="#so-tay" data-r="so-tay">Sổ câu sai</a>
     </nav>
@@ -32,6 +33,6 @@
 <script>
 document.getElementById('themebtn').onclick=()=>{const r=document.documentElement;const dark=r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;r.dataset.theme=dark?'light':'dark';try{localStorage.setItem('ktct_theme',r.dataset.theme)}catch(e){}};
 </script>
-<script type="module" src="js/app.js"></script>
+<script type="module" src="js/app.js?v=5"></script>
 </body>
 </html>

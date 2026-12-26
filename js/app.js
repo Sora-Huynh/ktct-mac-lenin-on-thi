@@ -1,7 +1,8 @@
 // Entry: loads data, then routes on plain #names (e.g. #chuong-c3, #muc-c3-8, #kiem-tra).
-import { load } from './data.js';
-import { renderSession, renderResult } from './quiz.js';
-import { home, ontap, chapter, kiemtra, sotay, baitinh, pages } from './pages.js';
+import { load } from './data.js?v=5';
+import { renderSession, renderResult } from './quiz.js?v=5';
+import { videoIndex } from './video.js?v=5';
+import { home, ontap, chapter, kiemtra, sotay, baitinh, pages } from './pages.js?v=5';
 
 const view = document.getElementById('view');
 
@@ -16,6 +17,8 @@ function route() {
   else if ((m = h.match(/^chuong-c([1-6])$/))) { chapter(view, +m[1], 'ly'); nav = 'on-tap'; }
   else if ((m = h.match(/^quiz-c([1-6])$/))) { chapter(view, +m[1], 'quiz'); nav = 'on-tap'; }
   else if ((m = h.match(/^muc-(c([1-6])-(\d+|tt))$/))) { chapter(view, +m[2], 'ly', m[1]); nav = 'on-tap'; }
+  else if ((m = h.match(/^video-c([1-6])$/))) { chapter(view, +m[1], 'video'); nav = 'video'; }
+  else if (h === 'video') { videoIndex(view); nav = 'video'; }
   else if (h === 'kiem-tra') { kiemtra(view); nav = 'kiem-tra'; }
   else if (h === 'lam-bai') { renderSession(view); nav = 'kiem-tra'; }
   else if (h === 'ket-qua') { renderResult(view); nav = 'kiem-tra'; }

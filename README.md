@@ -46,7 +46,9 @@ js/calc.js            sinh bài tính chương 3 ngẫu nhiên
 js/store.js           lưu tiến độ, câu sai, ghi chú (localStorage)
 js/ui.js              toast, hộp xác nhận
 data/chapters.json    lý thuyết 6 chương, chia theo mục
-data/questions.json   ngân hàng câu hỏi (mỗi câu được gắn với một mục lý thuyết)
+data/videos.json      mục lục và đường dẫn video từng chương
+videos/               video bài giảng (720p) và PDF từng chương
+data/questions.json   bộ câu hỏi: đề thi chính thức, quiz của giảng viên và biến thể đã kiểm duyệt (mỗi câu gắn với một mục lý thuyết)
 ```
 
 ### Định dạng một câu hỏi

@@ -14,13 +14,13 @@ export const WEIGHT = { 1: 3, 2: 8, 3: 12, 4: 6, 5: 6, 6: 5 };
 
 export async function load(onProgress) {
   const get = async (u) => {
-    const r = await fetch(u);
+    const r = await fetch(u + '?v=5');
     if (!r.ok) throw new Error(u + ' ' + r.status);
     return r.json();
   };
   onProgress && onProgress('Đang tải lý thuyết…');
   CH = await get('data/chapters.json');
-  onProgress && onProgress('Đang tải ngân hàng câu hỏi…');
+  onProgress && onProgress('Đang tải bộ câu hỏi…');
   QS = await get('data/questions.json');
   for (const c of CH) for (const s of c.sections) SEC[s.id] = { ...s, chap: c.n };
   for (const q of QS) QID[q.id] = q;

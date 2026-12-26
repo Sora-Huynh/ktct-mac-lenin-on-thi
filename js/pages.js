@@ -1,9 +1,10 @@
 // Views: home, chapter list, chapter theory + quiz setup, test setup, notebook, references, calc practice.
-import { CH, QS, SEC, SETS, WEIGHT, QID, pool, spread, shuffle, secLabel, chapOf, esc } from './data.js';
-import * as store from './store.js';
-import { start, current, drillSection } from './quiz.js';
-import { makeCluster } from './calc.js';
-import { toast, modal, go } from './ui.js';
+import { videoPage } from './video.js?v=5';
+import { CH, QS, SEC, SETS, WEIGHT, QID, pool, spread, shuffle, secLabel, chapOf, esc } from './data.js?v=5';
+import * as store from './store.js?v=5';
+import { start, current, drillSection } from './quiz.js?v=5';
+import { makeCluster } from './calc.js?v=5';
+import { toast, modal, go } from './ui.js?v=5';
 
 const S = () => store.state();
 const strip = h => h.replace(/<[^>]+>/g, '');
@@ -37,10 +38,11 @@ export function home(view) {
   <section class="hero"><div class="in">
     <div>
       <h1>Ôn thi cuối kỳ<br>Kinh tế chính trị Mác-Lênin</h1>
-      <p>Đề thi 40 câu trắc nghiệm trong 50 phút, đóng tài liệu, chương 3 chiếm nhiều câu nhất kèm cụm bài tính. Trang này gom lý thuyết 6 chương, ${pool().length} câu hỏi kiểu vận dụng và đề thi thử có tính giờ.</p>
+      <p>Đề thi 40 câu trắc nghiệm trong 50 phút, đóng tài liệu, chương 3 chiếm nhiều câu nhất kèm cụm bài tính. Trang này gom lý thuyết 6 chương, ${pool().length} câu hỏi (chỉ lấy từ đề thi chính thức, quiz của giảng viên và các biến thể đã kiểm duyệt) video bài giảng từng chương và đề thi thử có tính giờ.</p>
       <div class="row" style="margin-top:18px">
         <button class="btn" id="go-exam">Thi thử 40 câu · 50 phút</button>
         <a class="btn ghost" href="#on-tap">Ôn tập theo chương</a>
+        <a class="btn ghost" href="#video">Xem video bài giảng</a>
       </div>
     </div>
     <div class="board"><h3>Độ chính xác theo chương</h3>${rows}
@@ -74,7 +76,7 @@ export function home(view) {
 /* ------------------------------------------------------------------ chapters */
 export function ontap(view) {
   view.innerHTML = `<div style="margin-top:26px"><h1>Ôn tập theo chương</h1>
-    <p class="mute">Mỗi chương có hai phần: <b>lý thuyết</b> chia theo mục (ý chính tô vàng, chữ đậm là từ khóa) và <b>quiz ôn tập</b> chỉ gồm câu hỏi hiểu và vận dụng, đã bỏ các câu học thuộc năm tháng, tên người, số liệu vụn vặt.</p></div>
+    <p class="mute">Mỗi chương có hai phần: <b>lý thuyết</b> chia theo mục (ý chính tô vàng, chữ đậm là từ khóa) và <b>quiz ôn tập</b> chỉ gồm câu trong đề thi chính thức, quiz của giảng viên và biến thể của quiz GV (đã kiểm duyệt đáp án).</p></div>
   <div class="grid" style="margin-top:18px">${CH.map(c => {
     const n = pool(q => q.c === c.n).length, a = chapAcc(c.n), p = pctOf(a);
     return `<div class="card chap"><div class="row" style="justify-content:space-between"><span class="no">${c.n}</span><span class="chip">${n} câu</span></div>
@@ -92,12 +94,13 @@ export function chapter(view, n, tab, target) {
   const prev = chapOf(n - 1), next = chapOf(n + 1);
   const head = `<div style="margin-top:22px" class="small"><a href="#on-tap">← Tất cả chương</a></div>
     <div class="chead" style="margin-top:10px"><div class="mute small">Chương ${n}</div><h1 style="font-size:clamp(26px,4vw,38px)">${esc(c.title)}</h1><div class="k">${c.intro}</div></div>
-    <div class="tabs"><a href="#chuong-c${n}" class="${tab === 'ly' ? 'on' : ''}">Lý thuyết</a><a href="#quiz-c${n}" class="${tab === 'quiz' ? 'on' : ''}">Quiz ôn tập</a></div>`;
+    <div class="tabs"><a href="#chuong-c${n}" class="${tab === 'ly' ? 'on' : ''}">Lý thuyết</a><a href="#quiz-c${n}" class="${tab === 'quiz' ? 'on' : ''}">Quiz ôn tập</a><a href="#video-c${n}" class="${tab === 'video' ? 'on' : ''}">Video bài giảng</a></div>`;
   const pager = `<div class="row" style="justify-content:space-between;margin-top:24px">
     ${prev ? `<a class="btn ghost sm" href="#chuong-c${prev.n}">← Chương ${prev.n}</a>` : '<span></span>'}
     ${next ? `<a class="btn ghost sm" href="#chuong-c${next.n}">Chương ${next.n} →</a>` : ''}</div>`;
 
   if (tab === 'quiz') { view.innerHTML = head + quizSetup(c) + pager; bindQuizSetup(view, c); return; }
+  if (tab === 'video') { videoPage(view, n, head).then(() => view.insertAdjacentHTML('beforeend', pager)); return; }
 
   const toc = c.sections.map(s => {
     const w = openWrongIn(s.id);
@@ -189,6 +192,11 @@ export function startExam(size, withCalc, preferWrong) {
   want[3] -= calcN;
   let list = [];
   for (const c in want) list.push(...spread(pool(q => q.c === +c), want[c], preferWrong ? priority : null));
+  const need = size - calcN - list.length;
+  if (need > 0) {
+    const used = new Set(list.map(q => q.id));
+    list.push(...spread(pool(q => !used.has(q.id) && (q.c === 2 || q.c === 3)), need, preferWrong ? priority : null));
+  }
   list = shuffle(list);
   if (calcN) list.push(...makeCluster(calcN).items);
   start({ list, title: `Thi thử ${size} câu · ${Math.round(size * 1.25)} phút`, mode: 'exam', minutes: Math.round(size * 1.25), back: '#kiem-tra' });
