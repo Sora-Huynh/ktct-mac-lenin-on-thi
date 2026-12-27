@@ -1,10 +1,9 @@
 // Views: home, chapter list, chapter theory + quiz setup, test setup, notebook, references, calc practice.
-import { videoPage } from './video.js?v=5';
-import { CH, QS, SEC, SETS, WEIGHT, QID, pool, spread, shuffle, secLabel, chapOf, esc } from './data.js?v=5';
-import * as store from './store.js?v=5';
-import { start, current, drillSection } from './quiz.js?v=5';
-import { makeCluster } from './calc.js?v=5';
-import { toast, modal, go } from './ui.js?v=5';
+import { videoPage } from './video.js?v=6';
+import { CH, QS, SEC, SETS, WEIGHT, QID, pool, spread, shuffle, secLabel, chapOf, esc } from './data.js?v=6';
+import * as store from './store.js?v=6';
+import { start, current, drillSection } from './quiz.js?v=6';
+import { toast, modal, go } from './ui.js?v=6';
 
 const S = () => store.state();
 const strip = h => h.replace(/<[^>]+>/g, '');
@@ -38,7 +37,7 @@ export function home(view) {
   <section class="hero"><div class="in">
     <div>
       <h1>Ôn thi cuối kỳ<br>Kinh tế chính trị Mác-Lênin</h1>
-      <p>Đề thi 40 câu trắc nghiệm trong 50 phút, đóng tài liệu, chương 3 chiếm nhiều câu nhất kèm cụm bài tính. Trang này gom lý thuyết 6 chương, ${pool().length} câu hỏi (chỉ lấy từ đề thi chính thức, quiz của giảng viên và các biến thể đã kiểm duyệt) video bài giảng từng chương và đề thi thử có tính giờ.</p>
+      <p>Đề thi 40 câu trắc nghiệm trong 50 phút, đóng tài liệu, chương 3 chiếm nhiều câu nhất. Trang này gom lý thuyết 6 chương, ${pool().length} câu hỏi (từ đề thi chính thức, quiz của giảng viên và các biến thể đã kiểm duyệt; riêng Chương 1 lấy thêm từ ngân hàng đề vì đề chính thức không có câu Chương 1) video bài giảng từng chương và đề thi thử có tính giờ.</p>
       <div class="row" style="margin-top:18px">
         <button class="btn" id="go-exam">Thi thử 40 câu · 50 phút</button>
         <a class="btn ghost" href="#on-tap">Ôn tập theo chương</a>
@@ -65,7 +64,6 @@ export function home(view) {
         <li><a href="#on-tap">Đọc ý chính</a> từng chương (khung vàng), chú ý các dòng ⚠ bẫy.</li>
         <li>Làm <b>quiz ôn tập</b> cuối mỗi chương, xem giải thích từng câu.</li>
         <li><a href="#kiem-tra">Kiểm tra theo chủ đề</a> để tìm mục yếu, bấm "Đọc lại lý thuyết".</li>
-        <li>Luyện <a href="#bai-tinh">bài tính chương 3</a> tới khi làm đúng cả cụm.</li>
         <li>Thi thử tính giờ 2 đến 3 đề, rồi dọn <a href="#so-tay">sổ câu sai</a>.</li>
       </ol></div>
   </div>`;
@@ -76,7 +74,7 @@ export function home(view) {
 /* ------------------------------------------------------------------ chapters */
 export function ontap(view) {
   view.innerHTML = `<div style="margin-top:26px"><h1>Ôn tập theo chương</h1>
-    <p class="mute">Mỗi chương có hai phần: <b>lý thuyết</b> chia theo mục (ý chính tô vàng, chữ đậm là từ khóa) và <b>quiz ôn tập</b> chỉ gồm câu trong đề thi chính thức, quiz của giảng viên và biến thể của quiz GV (đã kiểm duyệt đáp án).</p></div>
+    <p class="mute">Mỗi chương có hai phần: <b>lý thuyết</b> chia theo mục (ý chính tô vàng, chữ đậm là từ khóa) và <b>quiz ôn tập</b> gồm câu trong đề thi chính thức, quiz của giảng viên và biến thể của quiz GV (đã kiểm duyệt đáp án); Chương 1 lấy thêm từ ngân hàng đề.</p></div>
   <div class="grid" style="margin-top:18px">${CH.map(c => {
     const n = pool(q => q.c === c.n).length, a = chapAcc(c.n), p = pctOf(a);
     return `<div class="card chap"><div class="row" style="justify-content:space-between"><span class="no">${c.n}</span><span class="chip">${n} câu</span></div>
@@ -107,7 +105,7 @@ export function chapter(view, n, tab, target) {
     return `<a href="#muc-${s.id}" data-sec="${s.id}"><span>${s.no ? s.no + ' ' : ''}${esc(s.title)}</span>${w ? `<span class="chip bad">${w}</span>` : ''}</a>`;
   }).join('');
   const secs = c.sections.map(s => {
-    const cnt = s.id === 'c3-13' ? 'sinh đề mới' : pool(q => q.sec === s.id).length;
+    const cnt = pool(q => q.sec === s.id).length;
     const w = openWrongIn(s.id);
     return `<section class="sec" id="${s.id}">
       <h2><span class="n">${s.no}</span>${esc(s.title)} ${w ? `<span class="chip bad">bạn đang sai ${w} câu</span>` : ''}</h2>
@@ -117,7 +115,6 @@ export function chapter(view, n, tab, target) {
       ${s.traps && s.traps.length ? `<div class="traps"><div class="t">Bẫy hay gặp trong đề</div>${s.traps.map(([w, r]) => `<div class="trap"><p class="w"><b>Sai:</b> ${w}</p><p class="r"><b>Đúng:</b> ${r}</p></div>`).join('')}</div>` : ''}
       ${s.id.endsWith('-tt') ? '' : `<div class="sfoot">
         ${cnt ? `<button class="btn sm" data-drill="${s.id}">Luyện câu hỏi mục này${typeof cnt === 'number' ? ` (${cnt})` : ''}</button>` : ''}
-        ${s.id === 'c3-13' ? `<a class="btn ghost sm" href="#bai-tinh">Mở trang bài tính</a>` : ''}
         <details style="flex:1 1 100%"><summary class="small" style="cursor:pointer">Ghi chú của tôi${S().notes[s.id] ? ' ✎' : ''}</summary>
           <textarea class="note" data-note="${s.id}" placeholder="Ghi lại ý bạn hay nhầm ở mục này…">${esc(S().notes[s.id] || '')}</textarea></details></div>`}
     </section>`;
@@ -143,7 +140,7 @@ export function chapter(view, n, tab, target) {
 
 function quizSetup(c) {
   const opts = c.sections.filter(s => !s.id.endsWith('-tt')).map(s => {
-    const k = s.id === 'c3-13' ? 0 : pool(q => q.sec === s.id).length;
+    const k = pool(q => q.sec === s.id).length;
     if (!k) return '';
     return `<label class="check"><input type="checkbox" value="${s.id}" checked><span>${s.no} ${esc(s.title)} <span class="mute small">(${k} câu${openWrongIn(s.id) ? `, sai ${openWrongIn(s.id)}` : ''})</span></span></label>`;
   }).join('');
@@ -158,7 +155,6 @@ function quizSetup(c) {
     <div class="card"><b class="small">Mục kiến thức</b>
       <div class="row small" style="margin:6px 0"><button class="btn ghost sm" id="all">Chọn hết</button><button class="btn ghost sm" id="none">Bỏ chọn</button></div>
       <div id="secs">${opts}</div>
-      ${c.n === 3 ? `<div class="card" style="margin-top:12px;background:var(--bg)"><b>Bài tính tổng hợp</b><p class="small mute" style="margin:4px 0 10px">Cụm 10 câu như phần bài tính cuối đề thi, số liệu sinh mới mỗi lần, có lời giải từng bước.</p><a class="btn sm" href="#bai-tinh">Luyện bài tính</a></div>` : ''}
     </div></div>`;
 }
 
@@ -188,7 +184,7 @@ export function startExam(size, withCalc, preferWrong) {
   let sum = 0;
   for (const c of [1, 2, 3, 4, 5, 6]) { want[c] = Math.max(1, Math.round(WEIGHT[c] * scale)); sum += want[c]; }
   want[3] += size - sum;
-  const calcN = withCalc ? (size >= 40 ? 5 : 3) : 0;
+  const calcN = 0;
   want[3] -= calcN;
   let list = [];
   for (const c in want) list.push(...spread(pool(q => q.c === +c), want[c], preferWrong ? priority : null));
@@ -198,7 +194,6 @@ export function startExam(size, withCalc, preferWrong) {
     list.push(...spread(pool(q => !used.has(q.id) && (q.c === 2 || q.c === 3)), need, preferWrong ? priority : null));
   }
   list = shuffle(list);
-  if (calcN) list.push(...makeCluster(calcN).items);
   start({ list, title: `Thi thử ${size} câu · ${Math.round(size * 1.25)} phút`, mode: 'exam', minutes: Math.round(size * 1.25), back: '#kiem-tra' });
 }
 
@@ -223,13 +218,11 @@ export function kiemtra(view) {
       <h2 style="margin:0">Thi thử tính giờ</h2>
       <p class="small mute" style="margin:0">Trộn ngẫu nhiên, cân bằng theo cấu trúc đề thi: chương 1: 3 câu, chương 2: 8, chương 3: 12, chương 4: 6, chương 5: 6, chương 6: 5. Trong mỗi chương, câu được rải qua các mục khác nhau.</p>
       <div><b class="small">Độ dài</b><div class="seg" id="es" style="margin-top:6px"><button data-v="40" class="on">40 câu · 50 phút</button><button data-v="20">20 câu · 25 phút</button></div></div>
-      <label class="check"><input type="checkbox" id="ec" checked><span>Có cụm bài tính cuối đề (5 câu với đề 40, 3 câu với đề 20), số liệu mới mỗi lần</span></label>
       <label class="check"><input type="checkbox" id="ew"><span>Ưu tiên câu mình chưa làm hoặc đã sai</span></label>
       <button class="btn" id="ego">Bắt đầu thi thử</button>
       <hr style="border:0;border-top:1px solid var(--line);width:100%">
       <h3 style="margin:0">Đề có sẵn</h3>
       ${Object.entries(SETS).map(([k, v]) => `<div class="row" style="justify-content:space-between"><div><b>${esc(v.name)}</b><div class="small mute">${esc(v.desc)} · giữ nguyên thứ tự</div></div><button class="btn ghost sm" data-set="${k}">Làm đề</button></div>`).join('')}
-      <div class="row" style="justify-content:space-between"><div><b>Bài tính chương 3</b><div class="small mute">Cụm 10 câu, sinh số liệu mới, có lời giải</div></div><a class="btn ghost sm" href="#bai-tinh">Luyện</a></div>
     </div>
   </div>
   <h2 style="margin-top:30px">Bài đã nộp gần đây</h2>
@@ -250,7 +243,7 @@ export function kiemtra(view) {
     const chs = [...new Set(secs.map(s => SEC[s].chap))].sort();
     start({ list: shuffle(pick), title: `Kiểm tra chủ đề: chương ${chs.join(', ')}`, mode: 'test', minutes: tt ? Math.round(pick.length * 1.25) : 0, back: '#kiem-tra' });
   };
-  view.querySelector('#ego').onclick = () => startExam(es, view.querySelector('#ec').checked, view.querySelector('#ew').checked);
+  view.querySelector('#ego').onclick = () => startExam(es, false, view.querySelector('#ew').checked);
   view.querySelectorAll('[data-set]').forEach(b => b.onclick = () => {
     const k = b.dataset.set;
     start({ list: QS.filter(q => q.s === k), title: SETS[k].name, mode: 'exam', minutes: SETS[k].min, back: '#kiem-tra' });
@@ -313,26 +306,6 @@ export function sotay(view, tab = 'y') {
     view.querySelector('#ld').onclick = () => { try { store.importText(view.querySelector('#im').value); toast('Đã khôi phục.'); sotay(view, 'bk'); } catch (err) { toast(err.message); } };
     view.querySelector('#rs').onclick = () => modal('Xóa toàn bộ tiến độ, câu sai và ghi chú?', 'Xóa hết', () => { store.resetAll(); toast('Đã xóa.'); sotay(view, 'bk'); });
   }
-}
-
-/* ------------------------------------------------------------------ calc practice */
-export function baitinh(view) {
-  const cl = makeCluster(13);
-  view.innerHTML = `<div style="margin-top:22px" class="small"><a href="#chuong-c3">← Chương 3</a></div>
-  <h1 style="margin-top:8px">Bài tính tổng hợp chương 3</h1>
-  <p class="mute">Dạng cụm 10 câu cuối đề thi: một doanh nghiệp, hai quá trình sản xuất, tích lũy một phần giá trị thặng dư. Mỗi lần mở trang là một bộ số liệu mới.</p>
-  <div class="card" style="border-left:6px solid var(--red)"><b>Đề bài</b><p style="margin:6px 0 0">${esc(cl.ctx)}</p></div>
-  <div class="row" style="margin:16px 0"><button class="btn" id="go10">Làm 10 câu</button><button class="btn ghost" id="new">Đổi số liệu</button><button class="btn ghost" id="sol">Xem lời giải mẫu</button></div>
-  <div id="steps" hidden class="card"><h3>Lời giải từng bước</h3><ol class="steps">${cl.steps.map(s => `<li>${esc(s)}</li>`).join('')}</ol></div>
-  <div class="card" style="margin-top:16px"><h3>Công thức cần nhớ</h3>
-    <div class="formula">K = c + v      c = K × a/(a+b),  v = K × b/(a+b)   (khi c/v = a/b)
-Giá trị mới = v + m      W = c + v + m      m' = m/v      p' = m/(c + v)
-Tích lũy = m × tỷ lệ tích lũy;  Δc : Δv = c : v  (cấu tạo hữu cơ không đổi)
-M (năm) = m' × v × n  (n = số vòng chu chuyển)    p' bình quân = Σm / ΣK</div>
-    <p class="small mute">Cách tính "tỷ suất lợi nhuận của hai quá trình" thường dùng trong đề: tổng lợi nhuận hai quá trình chia tư bản ứng trước ban đầu.</p></div>`;
-  view.querySelector('#go10').onclick = () => start({ list: cl.items.filter((_, i) => i !== 2 && i !== 6 && i !== 12), title: 'Bài tính tổng hợp', mode: 'practice', back: '#bai-tinh' });
-  view.querySelector('#new').onclick = () => baitinh(view);
-  view.querySelector('#sol').onclick = () => { const s = view.querySelector('#steps'); s.hidden = !s.hidden; };
 }
 
 export const pages = { _io: null };

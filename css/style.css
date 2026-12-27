@@ -51,7 +51,7 @@ button,select,input,textarea{font:inherit;color:inherit}
 .meter{height:8px;background:var(--line);border-radius:9px;overflow:hidden}
 .meter i{display:block;height:100%;background:var(--red);border-radius:9px}
 .meter.ok i{background:var(--ok)}
-.tabs{display:flex;gap:6px;border-bottom:2px solid var(--line);margin:18px 0;overflow-x:auto}
+.tabs{display:flex;gap:6px;border-bottom:2px solid var(--line);margin:18px 0;overflow-x:auto;overflow-y:hidden}
 .tabs button,.tabs a{background:none;border:0;border-bottom:3px solid transparent;margin-bottom:-2px;padding:10px 14px;font-weight:700;color:var(--mute);cursor:pointer;text-decoration:none;white-space:nowrap}
 .tabs .on{color:var(--red);border-color:var(--red)}
 .empty{padding:28px;text-align:center;color:var(--mute);border:2px dashed var(--line);border-radius:14px}

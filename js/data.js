@@ -5,8 +5,9 @@ export const SEC = {};   // section id -> {id,no,title,chap}
 export const QID = {};   // question id -> question
 
 export const SETS = {
-  e203: { name: 'Đề thi mẫu số 1', desc: '40 câu, có cụm 10 câu bài tính', min: 50 },
-  eot: { name: 'Đề thi mẫu số 2', desc: '39 câu, có cụm bài tính', min: 50 },
+  k251: { name: 'Đề thi cuối kỳ 251', desc: '27/40 câu đọc được, gồm 4 câu tính', min: 34 },
+  e203: { name: 'Đề thi mẫu số 1', desc: '30 câu lý thuyết (đã bỏ cụm bài tính)', min: 38 },
+  eot: { name: 'Đề thi mẫu số 2', desc: '29 câu lý thuyết (đã bỏ cụm bài tính)', min: 36 },
 };
 
 // share of each chapter in a 40-question paper (chương 3 nặng nhất)
@@ -14,7 +15,7 @@ export const WEIGHT = { 1: 3, 2: 8, 3: 12, 4: 6, 5: 6, 6: 5 };
 
 export async function load(onProgress) {
   const get = async (u) => {
-    const r = await fetch(u + '?v=5');
+    const r = await fetch(u + '?v=6');
     if (!r.ok) throw new Error(u + ' ' + r.status);
     return r.json();
   };
@@ -30,7 +31,7 @@ export const secLabel = id => { const s = SEC[id]; return s ? (s.no ? s.no + '. 
 export const chapOf = n => CH.find(c => c.n === +n);
 
 /** questions usable for practice/exams: no rote items, no calc-cluster items (those come generated) */
-export const pool = (filter = () => true) => QS.filter(q => !q.rote && !q.grp && filter(q));
+export const pool = (filter = () => true) => QS.filter(q => !q.rote && !q.grp && !q.only && filter(q));
 
 export function shuffle(a) {
   a = a.slice();
