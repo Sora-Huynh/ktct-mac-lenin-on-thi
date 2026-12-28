@@ -1,5 +1,5 @@
 // Video lectures: one player per chapter, a clickable outline (from data/videos.json) and resume position.
-import { CH, esc } from './data.js?v=10';
+import { CH, esc } from './data.js?v=11';
 
 let META = null;
 const key = n => 'ktct_vid_c' + n;
@@ -10,7 +10,7 @@ const mmss = s => { s = Math.floor(s); const h = Math.floor(s / 3600), m = Math.
 export async function videoPage(view, n, head) {
   view.innerHTML = head + '<p class="mute">Đang tải video…</p>';
   if (!META) {
-    try { META = await (await fetch('data/videos.json?v=10')).json(); }
+    try { META = await (await fetch('data/videos.json?v=11')).json(); }
     catch (e) { view.innerHTML = head + '<div class="empty">Không tải được danh sách video.</div>'; return; }
   }
   const v = META[n];
@@ -65,6 +65,6 @@ export function videoIndex(view) {
     return `<a class="card vcard" href="#video-c${c.n}"><div class="mute small">Chương ${c.n}${p > 30 ? ` · đang xem ở ${mmss(p)}` : ''}</div><b>${esc(c.title)}</b><span class="small" style="color:var(--red)">Xem video →</span></a>`;
   }).join('');
   view.innerHTML = `<h1 style="margin-top:26px">Video bài giảng</h1>
-    <p class="mute">Mỗi video giảng lại lý thuyết chương rồi luyện trắc nghiệm (đề thi chính thức, quiz GV và biến thể). Có mục lục để nhảy tới từng phần, trang tự nhớ chỗ bạn đang xem.</p>
+    <p class="mute">Mỗi video giảng từng mục, xong mục nào luyện ngay câu trong đề thi, quiz GV và BKEL của mục đó. Có mục lục để nhảy tới từng phần, trang tự nhớ chỗ bạn đang xem.</p>
     <div class="grid" style="margin-top:16px">${rows}</div>`;
 }
