@@ -20,7 +20,7 @@ Site là web tĩnh, không cần server riêng và không cần build. Chỉ c�
   - Gom các câu sai theo từng mục lý thuyết để thấy những ý mình hay nhầm.
   - Có lịch sử bài đã nộp, và mã sao lưu để chuyển tiến độ sang máy khác.
 
-Tiến độ được lưu bằng `localStorage`, tức là chỉ nằm trong trình duyệt bạn đang dùng.
+Tiến độ tự lưu sau mỗi câu, riêng cho từng trình duyệt trên từng máy (`localStorage`, kèm một bản trong IndexedDB) và giữ nguyên khi trang được cập nhật. Chuyển máy bằng tệp sao lưu ở Sổ câu sai → Sao lưu.
 
 ## Chạy thử trên máy
 
@@ -61,6 +61,6 @@ data/questions.json   bộ câu hỏi: đề thi chính thức, quiz của giả
 Các trường thêm:
 
 - `rote: 1`: câu học thuộc, bị loại khỏi quiz và đề thi thử.
-- `grp` và `ctx`: câu thuộc cụm bài tính, `ctx` là đề bài chung của cả cụm.
+- `calc` và `ctx`: câu tính, `ctx` là đề bài chung nếu câu thuộc một cụm. Nguồn `tinh` là câu tự soạn để luyện thêm.
 
 > Tài liệu dùng cho mục đích học tập cá nhân. Đáp án có thể còn sai sót; nếu thấy lỗi, hãy mở issue.

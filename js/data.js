@@ -7,8 +7,8 @@ export const QID = {};   // question id -> question
 export const SETS = {
   k251: { name: 'Đề thi cuối kỳ 251', desc: '27/40 câu đọc được, gồm 4 câu tính', min: 34 },
   bkel: { name: 'Quiz BKEL (LMS trường)', desc: '41 câu, đủ 6 chương', min: 50 },
-  e203: { name: 'Đề thi mẫu số 1', desc: '30 câu lý thuyết (đã bỏ cụm bài tính)', min: 38 },
-  eot: { name: 'Đề thi mẫu số 2', desc: '29 câu lý thuyết (đã bỏ cụm bài tính)', min: 36 },
+  e203: { name: 'Đề thi mẫu số 1', desc: '40 câu, gồm cụm 10 câu tính', min: 50 },
+  eot: { name: 'Đề thi mẫu số 2', desc: '39 câu, gồm cụm 10 câu tính', min: 50 },
 };
 
 // share of each chapter in a 40-question paper (chương 3 nặng nhất)
@@ -16,7 +16,7 @@ export const WEIGHT = { 1: 3, 2: 8, 3: 12, 4: 6, 5: 6, 6: 5 };
 
 export async function load(onProgress) {
   const get = async (u) => {
-    const r = await fetch(u + '?v=11');
+    const r = await fetch(u + '?v=12');
     if (!r.ok) throw new Error(u + ' ' + r.status);
     return r.json();
   };

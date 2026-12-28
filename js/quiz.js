@@ -1,7 +1,7 @@
 // Quiz sessions: practice (instant feedback), topic tests and timed papers, plus the result report.
-import { QID, SEC, secLabel, shuffle, esc, chapOf } from './data.js?v=11';
-import * as store from './store.js?v=11';
-import { toast, modal, go } from './ui.js?v=11';
+import { QID, SEC, secLabel, shuffle, esc, chapOf } from './data.js?v=12';
+import * as store from './store.js?v=12';
+import { toast, modal, go } from './ui.js?v=12';
 
 const LET = 'ABCD';
 let tick = null;
@@ -31,7 +31,16 @@ export function start({ list, title, mode = 'practice', minutes = 0, back = '#ki
 
 export const current = () => {
   const x = store.state().sess;
-  if (x && x.items && x.items.some(it => !Qof(it))) { store.setSession(null); return null; }
+  if (x && x.items && x.items.some(it => !Qof(it))) {
+    // a site update removed some questions: drop only those, keep every other answer
+    const keep = x.items.map((it, k) => k).filter(k => Qof(x.items[k]));
+    if (!keep.length) { store.setSession(null); return null; }
+    const at = k => keep.indexOf(k);
+    x.items = keep.map(k => x.items[k]); x.ans = keep.map(k => x.ans[k]);
+    x.flags = x.flags.map(at).filter(k => k >= 0); x.recorded = x.recorded.map(at).filter(k => k >= 0);
+    x.cur = Math.max(0, Math.min(at(x.cur), keep.length - 1));
+    store.save();
+  }
   return x;
 };
 
@@ -237,8 +246,8 @@ export function renderResult(view) {
   if (rd) rd.onclick = () => start({ list: wrong.map(x => x.q), title: 'Làm lại câu sai', mode: 'practice', back: s.back });
 }
 
-import { pool } from './data.js?v=11';
-const SRC = { bkel: 'Quiz BKEL', k251: 'Đề thi 251', e203: 'Đề thi', eot: 'Đề thi', gv: 'Quiz GV', gvb: 'Biến thể quiz GV', c1: 'Ngân hàng đề' };
+import { pool } from './data.js?v=12';
+const SRC = { bkel: 'Quiz BKEL', k251: 'Đề thi 251', e203: 'Đề thi', eot: 'Đề thi', gv: 'Quiz GV', gvb: 'Biến thể quiz GV', c1: 'Ngân hàng đề', tinh: 'Bài tính luyện thêm', gen: 'Số liệu sinh ngẫu nhiên' };
 export function drillSection(sid, n = 10) {
   const list = (shuffle(pool(q => q.sec === sid)).slice(0, n));
   start({ list, title: 'Luyện: ' + secLabel(sid), mode: 'practice', back: '#muc-' + sid });

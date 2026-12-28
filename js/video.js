@@ -1,18 +1,20 @@
 // Video lectures: one player per chapter, a clickable outline (from data/videos.json) and resume position.
-import { CH, esc } from './data.js?v=11';
+import { CH, esc } from './data.js?v=12';
+import { getVid, setVid } from './store.js?v=12';
 
 let META = null;
-const key = n => 'ktct_vid_c' + n;
-const getPos = n => { try { return +localStorage.getItem(key(n)) || 0; } catch (e) { return 0; } };
-const setPos = (n, t) => { try { localStorage.setItem(key(n), String(Math.floor(t))); } catch (e) {} };
+const getPos = getVid, setPos = setVid;
+export const EXTRA = { 3: { k: '3t', name: 'Bài tập tính', main: 'Lý thuyết', hash: 'video-c3-tinh' } };   // second lecture of a chapter
 const mmss = s => { s = Math.floor(s); const h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), x = s % 60; return (h ? h + ':' + String(m).padStart(2, '0') : m) + ':' + String(x).padStart(2, '0'); };
 
-export async function videoPage(view, n, head) {
+export async function videoPage(view, ch, head, part) {
+  const ex = EXTRA[ch], n = ex && part === 't' ? ex.k : ch;
   view.innerHTML = head + '<p class="mute">Đang tải video…</p>';
   if (!META) {
-    try { META = await (await fetch('data/videos.json?v=11')).json(); }
+    try { META = await (await fetch('data/videos.json?v=12')).json(); }
     catch (e) { view.innerHTML = head + '<div class="empty">Không tải được danh sách video.</div>'; return; }
   }
+  if (ex && META[ex.k]) head += `<div class="seg" style="margin-bottom:14px"><button type="button" class="${n === ch ? 'on' : ''}" data-go="video-c${ch}">${ex.main}</button><button type="button" class="${n !== ch ? 'on' : ''}" data-go="${ex.hash}">${ex.name}</button></div>`;
   const v = META[n];
   if (!v) { view.innerHTML = head + '<div class="empty">Chương này chưa có video.</div>'; return; }
   const pos = getPos(n);
@@ -32,6 +34,7 @@ export async function videoPage(view, n, head) {
     </div>
     <aside class="vside card"><div class="t"><b>Mục lục video</b></div><div class="vlist" id="vlist">${marks}</div></aside>
   </div>`;
+  view.querySelectorAll('[data-go]').forEach(b => b.onclick = () => { location.hash = b.dataset.go; });
   const vid = view.querySelector('#vid'), list = view.querySelector('#vlist');
   try { vid.playbackRate = +(localStorage.getItem('ktct_vid_rate') || 1); view.querySelector('#rate').value = String(vid.playbackRate); } catch (e) {}
   const seek = t => { vid.currentTime = t; vid.play().catch(() => {}); };
@@ -62,7 +65,7 @@ export async function videoPage(view, n, head) {
 export function videoIndex(view) {
   const rows = CH.map(c => {
     const p = getPos(c.n);
-    return `<a class="card vcard" href="#video-c${c.n}"><div class="mute small">Chương ${c.n}${p > 30 ? ` · đang xem ở ${mmss(p)}` : ''}</div><b>${esc(c.title)}</b><span class="small" style="color:var(--red)">Xem video →</span></a>`;
+    return `<a class="card vcard" href="#video-c${c.n}"><div class="mute small">Chương ${c.n}${p > 30 ? ` · đang xem ở ${mmss(p)}` : ''}</div><b>${esc(c.title)}</b><span class="small" style="color:var(--red)">Xem video →</span></a>` + (EXTRA[c.n] ? `<a class="card vcard" href="#${EXTRA[c.n].hash}"><div class="mute small">Chương ${c.n} · ${EXTRA[c.n].name}${getPos(EXTRA[c.n].k) > 30 ? ` · đang xem ở ${mmss(getPos(EXTRA[c.n].k))}` : ''}</div><b>Hướng dẫn giải các dạng bài tính</b><span class="small" style="color:var(--red)">Xem video →</span></a>` : '');
   }).join('');
   view.innerHTML = `<h1 style="margin-top:26px">Video bài giảng</h1>
     <p class="mute">Mỗi video giảng từng mục, xong mục nào luyện ngay câu trong đề thi, quiz GV và BKEL của mục đó. Có mục lục để nhảy tới từng phần, trang tự nhớ chỗ bạn đang xem.</p>
