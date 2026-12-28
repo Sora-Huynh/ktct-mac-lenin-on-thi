@@ -1,5 +1,5 @@
 // Video lectures: one player per chapter, a clickable outline (from data/videos.json) and resume position.
-import { CH, esc } from './data.js?v=9';
+import { CH, esc } from './data.js?v=10';
 
 let META = null;
 const key = n => 'ktct_vid_c' + n;
@@ -10,7 +10,7 @@ const mmss = s => { s = Math.floor(s); const h = Math.floor(s / 3600), m = Math.
 export async function videoPage(view, n, head) {
   view.innerHTML = head + '<p class="mute">Đang tải video…</p>';
   if (!META) {
-    try { META = await (await fetch('data/videos.json?v=9')).json(); }
+    try { META = await (await fetch('data/videos.json?v=10')).json(); }
     catch (e) { view.innerHTML = head + '<div class="empty">Không tải được danh sách video.</div>'; return; }
   }
   const v = META[n];
