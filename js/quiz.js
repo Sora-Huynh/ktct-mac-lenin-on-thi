@@ -1,7 +1,7 @@
 // Quiz sessions: practice (instant feedback), topic tests and timed papers, plus the result report.
-import { QID, SEC, secLabel, shuffle, esc, chapOf } from './data.js?v=7';
-import * as store from './store.js?v=7';
-import { toast, modal, go } from './ui.js?v=7';
+import { QID, SEC, secLabel, shuffle, esc, chapOf } from './data.js?v=8';
+import * as store from './store.js?v=8';
+import { toast, modal, go } from './ui.js?v=8';
 
 const LET = 'ABCD';
 let tick = null;
@@ -83,7 +83,7 @@ export function renderSession(view) {
   <div class="qwrap">
     <section class="qcard">
       <div class="row mute small" style="justify-content:space-between;margin-bottom:10px">
-        <span>Câu ${i + 1} / ${n}</span><span>${esc(chapOf(q.c)?.title ? 'Chương ' + q.c : '')}${q.calc ? ' · bài tính' : ''}${SRC[q.s] ? ' · ' + SRC[q.s] : ''}${q.also ? ' · có trong đề 251' : ''}</span>
+        <span>Câu ${i + 1} / ${n}</span><span>${esc(chapOf(q.c)?.title ? 'Chương ' + q.c : '')}${q.calc ? ' · bài tính' : ''}${SRC[q.s] ? ' · ' + SRC[q.s] : ''}${q.also ? ' · có trong đề 251' : ''}${q.bk ? ' · có trong BKEL' : ''}</span>
       </div>
       ${q.ctx ? `<div class="ctx"><b>Bài toán:</b> ${esc(q.ctx)}</div>` : ''}
       <div class="qtext">${esc(q.q)}</div>
@@ -237,8 +237,8 @@ export function renderResult(view) {
   if (rd) rd.onclick = () => start({ list: wrong.map(x => x.q), title: 'Làm lại câu sai', mode: 'practice', back: s.back });
 }
 
-import { pool } from './data.js?v=7';
-const SRC = { k251: 'Đề thi 251', e203: 'Đề thi', eot: 'Đề thi', gv: 'Quiz GV', gvb: 'Biến thể quiz GV', c1: 'Ngân hàng đề' };
+import { pool } from './data.js?v=8';
+const SRC = { bkel: 'Quiz BKEL', k251: 'Đề thi 251', e203: 'Đề thi', eot: 'Đề thi', gv: 'Quiz GV', gvb: 'Biến thể quiz GV', c1: 'Ngân hàng đề' };
 export function drillSection(sid, n = 10) {
   const list = (shuffle(pool(q => q.sec === sid)).slice(0, n));
   start({ list, title: 'Luyện: ' + secLabel(sid), mode: 'practice', back: '#muc-' + sid });

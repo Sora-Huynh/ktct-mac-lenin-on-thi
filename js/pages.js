@@ -1,9 +1,9 @@
 // Views: home, chapter list, chapter theory + quiz setup, test setup, notebook, references, calc practice.
-import { videoPage } from './video.js?v=7';
-import { CH, QS, SEC, SETS, WEIGHT, QID, pool, spread, shuffle, secLabel, chapOf, esc } from './data.js?v=7';
-import * as store from './store.js?v=7';
-import { start, current, drillSection } from './quiz.js?v=7';
-import { toast, modal, go } from './ui.js?v=7';
+import { videoPage } from './video.js?v=8';
+import { CH, QS, SEC, SETS, WEIGHT, QID, pool, spread, shuffle, secLabel, chapOf, esc } from './data.js?v=8';
+import * as store from './store.js?v=8';
+import { start, current, drillSection } from './quiz.js?v=8';
+import { toast, modal, go } from './ui.js?v=8';
 
 const S = () => store.state();
 const strip = h => h.replace(/<[^>]+>/g, '');
@@ -37,7 +37,7 @@ export function home(view) {
   <section class="hero"><div class="in">
     <div>
       <h1>Ôn thi cuối kỳ<br>Kinh tế chính trị Mác-Lênin</h1>
-      <p>Đề thi 40 câu trắc nghiệm trong 50 phút, đóng tài liệu, chương 3 chiếm nhiều câu nhất. Trang này gom lý thuyết 6 chương, ${pool().length} câu hỏi (từ đề thi chính thức, quiz của giảng viên và các biến thể đã kiểm duyệt; riêng Chương 1 lấy thêm từ ngân hàng đề vì đề chính thức không có câu Chương 1) video bài giảng từng chương và đề thi thử có tính giờ.</p>
+      <p>Đề thi 40 câu trắc nghiệm trong 50 phút, đóng tài liệu, chương 3 chiếm nhiều câu nhất. Trang này gom lý thuyết 6 chương, ${pool().length} câu hỏi (từ đề thi chính thức, quiz của giảng viên, quiz BKEL và các biến thể đã kiểm duyệt; riêng Chương 1 lấy thêm từ ngân hàng đề vì đề chính thức không có câu Chương 1) video bài giảng từng chương và đề thi thử có tính giờ.</p>
       <div class="row" style="margin-top:18px">
         <button class="btn" id="go-exam">Thi thử 40 câu · 50 phút</button>
         <a class="btn ghost" href="#on-tap">Ôn tập theo chương</a>
@@ -74,7 +74,7 @@ export function home(view) {
 /* ------------------------------------------------------------------ chapters */
 export function ontap(view) {
   view.innerHTML = `<div style="margin-top:26px"><h1>Ôn tập theo chương</h1>
-    <p class="mute">Mỗi chương có hai phần: <b>lý thuyết</b> chia theo mục (ý chính tô vàng, chữ đậm là từ khóa) và <b>quiz ôn tập</b> gồm câu trong đề thi chính thức, quiz của giảng viên và biến thể của quiz GV (đã kiểm duyệt đáp án); Chương 1 lấy thêm từ ngân hàng đề.</p></div>
+    <p class="mute">Mỗi chương có hai phần: <b>lý thuyết</b> chia theo mục (ý chính tô vàng, chữ đậm là từ khóa) và <b>quiz ôn tập</b> gồm câu trong đề thi chính thức, quiz của giảng viên, quiz BKEL và biến thể của quiz GV (đã kiểm duyệt đáp án); Chương 1 lấy thêm từ ngân hàng đề.</p></div>
   <div class="grid" style="margin-top:18px">${CH.map(c => {
     const n = pool(q => q.c === c.n).length, a = chapAcc(c.n), p = pctOf(a);
     return `<div class="card chap"><div class="row" style="justify-content:space-between"><span class="no">${c.n}</span><span class="chip">${n} câu</span></div>
