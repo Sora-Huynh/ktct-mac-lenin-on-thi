@@ -1,8 +1,8 @@
 // Entry: loads data, then routes on plain #names (e.g. #chuong-c3, #muc-c3-8, #kiem-tra).
-import { load } from './data.js?v=8';
-import { renderSession, renderResult } from './quiz.js?v=8';
-import { videoIndex } from './video.js?v=8';
-import { home, ontap, chapter, kiemtra, sotay, pages } from './pages.js?v=8';
+import { load } from './data.js?v=9';
+import { renderSession, renderResult } from './quiz.js?v=9';
+import { videoIndex } from './video.js?v=9';
+import { home, ontap, chapter, kiemtra, sotay, pages } from './pages.js?v=9';
 
 const view = document.getElementById('view');
 
