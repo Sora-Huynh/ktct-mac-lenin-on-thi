@@ -1,10 +1,10 @@
 // Views: home, chapter list, chapter theory + quiz setup, test setup, notebook, references, calc practice.
-import { videoPage } from './video.js?v=14';
-import { CH, QS, SEC, SETS, WEIGHT, QID, pool, spread, shuffle, secLabel, chapOf, esc } from './data.js?v=14';
-import { makeCluster } from './calc.js?v=14';
-import * as store from './store.js?v=14';
-import { start, current, drillSection } from './quiz.js?v=14';
-import { toast, modal, go } from './ui.js?v=14';
+import { videoPage } from './video.js?v=15';
+import { CH, QS, SEC, SETS, WEIGHT, QID, pool, spread, shuffle, secLabel, chapOf, esc } from './data.js?v=15';
+import { makeCluster } from './calc.js?v=15';
+import * as store from './store.js?v=15';
+import { start, current, drillSection } from './quiz.js?v=15';
+import { toast, modal, go } from './ui.js?v=15';
 
 const S = () => store.state();
 const strip = h => h.replace(/<[^>]+>/g, '');
@@ -210,7 +210,7 @@ export function startExam(size, withCalc, preferWrong) {
     const used = new Set(list.map(q => q.id));
     list.push(...spread(pool(q => !used.has(q.id) && !isCalc(q) && (q.c === 2 || q.c === 3)), need, preferWrong ? priority : null));
   }
-  list = [...shuffle(list), ...calcPick(calcN, preferWrong)];
+  list = shuffle([...list, ...calcPick(calcN, preferWrong)]);
   start({ list, title: `Thi thử ${size} câu · ${Math.round(size * 1.25)} phút`, mode: 'exam', minutes: Math.round(size * 1.25), back: '#kiem-tra' });
 }
 
@@ -236,7 +236,7 @@ export function kiemtra(view) {
       <p class="small mute" style="margin:0">Trộn ngẫu nhiên, theo tỷ lệ đề 251: chương 2: 24 câu, chương 3: 9, chương 4: 3, chương 5: 3, chương 6: 1 (ước lượng theo đề 251, đề này không có câu chương 1). Trong mỗi chương, câu được rải qua các mục khác nhau.</p>
       <div><b class="small">Độ dài</b><div class="seg" id="es" style="margin-top:6px"><button data-v="40" class="on">40 câu · 50 phút</button><button data-v="20">20 câu · 25 phút</button></div></div>
       <label class="check"><input type="checkbox" id="ew"><span>Ưu tiên câu mình chưa làm hoặc đã sai</span></label>
-      <label class="check"><input type="checkbox" id="ec" checked><span>Có câu tính chương 3 ở cuối đề (5 câu trong đề 40, 3 câu trong đề 20)</span></label>
+      <label class="check"><input type="checkbox" id="ec" checked><span>Có câu tính chương 3, trộn xen kẽ (5 câu trong đề 40, 3 câu trong đề 20)</span></label>
       <button class="btn" id="ego">Bắt đầu thi thử</button>
       <hr style="border:0;border-top:1px solid var(--line);width:100%">
       <h3 style="margin:0">Đề có sẵn</h3>
