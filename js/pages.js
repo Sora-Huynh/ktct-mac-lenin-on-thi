@@ -1,10 +1,10 @@
 // Views: home, chapter list, chapter theory + quiz setup, test setup, notebook, references, calc practice.
-import { videoPage } from './video.js?v=13';
-import { CH, QS, SEC, SETS, WEIGHT, QID, pool, spread, shuffle, secLabel, chapOf, esc } from './data.js?v=13';
-import { makeCluster } from './calc.js?v=13';
-import * as store from './store.js?v=13';
-import { start, current, drillSection } from './quiz.js?v=13';
-import { toast, modal, go } from './ui.js?v=13';
+import { videoPage } from './video.js?v=14';
+import { CH, QS, SEC, SETS, WEIGHT, QID, pool, spread, shuffle, secLabel, chapOf, esc } from './data.js?v=14';
+import { makeCluster } from './calc.js?v=14';
+import * as store from './store.js?v=14';
+import { start, current, drillSection } from './quiz.js?v=14';
+import { toast, modal, go } from './ui.js?v=14';
 
 const S = () => store.state();
 const strip = h => h.replace(/<[^>]+>/g, '');
@@ -38,7 +38,7 @@ export function home(view) {
   <section class="hero"><div class="in">
     <div>
       <h1>Ôn thi cuối kỳ<br>Kinh tế chính trị Mác-Lênin</h1>
-      <p>Đề thi 40 câu trắc nghiệm trong 50 phút, đóng tài liệu, chương 3 chiếm nhiều câu nhất. Trang này gom lý thuyết 6 chương, ${pool().length} câu hỏi (từ đề thi chính thức, quiz của giảng viên, quiz BKEL và các biến thể đã kiểm duyệt; riêng Chương 1 lấy thêm từ ngân hàng đề vì đề chính thức không có câu Chương 1, kèm câu luyện thêm tự soạn, có ghi rõ trên từng câu), video bài giảng từng chương và đề thi thử có tính giờ.</p>
+      <p>Đề thi 40 câu trắc nghiệm trong 50 phút, đóng tài liệu, chương 2 và 3 chiếm nhiều câu nhất. Trang này gom lý thuyết 6 chương, ${pool().length} câu hỏi (từ đề thi chính thức, quiz của giảng viên, quiz BKEL và các biến thể đã kiểm duyệt; riêng Chương 1 lấy thêm từ ngân hàng đề vì đề chính thức không có câu Chương 1, kèm câu luyện thêm tự soạn, có ghi rõ trên từng câu), video bài giảng từng chương và đề thi thử có tính giờ.</p>
       <div class="row" style="margin-top:18px">
         <button class="btn" id="go-exam">Thi thử 40 câu · 50 phút</button>
         <a class="btn ghost" href="#on-tap">Ôn tập theo chương</a>
@@ -199,8 +199,8 @@ export function startExam(size, withCalc, preferWrong) {
   const scale = size / 40;
   const want = {};
   let sum = 0;
-  for (const c of [1, 2, 3, 4, 5, 6]) { want[c] = Math.max(1, Math.round(WEIGHT[c] * scale)); sum += want[c]; }
-  want[3] += size - sum;
+  for (const c of [1, 2, 3, 4, 5, 6]) { want[c] = WEIGHT[c] ? Math.max(1, Math.round(WEIGHT[c] * scale)) : 0; sum += want[c]; }
+  want[2] += size - sum;
   const calcN = withCalc ? (size >= 40 ? 5 : 3) : 0;
   want[3] -= calcN;
   let list = [];
@@ -233,7 +233,7 @@ export function kiemtra(view) {
     </div>
     <div class="card opts-form">
       <h2 style="margin:0">Thi thử tính giờ</h2>
-      <p class="small mute" style="margin:0">Trộn ngẫu nhiên, cân bằng theo cấu trúc đề thi: chương 1: 3 câu, chương 2: 8, chương 3: 12, chương 4: 6, chương 5: 6, chương 6: 5. Trong mỗi chương, câu được rải qua các mục khác nhau.</p>
+      <p class="small mute" style="margin:0">Trộn ngẫu nhiên, theo tỷ lệ đề 251: chương 2: 24 câu, chương 3: 9, chương 4: 3, chương 5: 3, chương 6: 1 (ước lượng theo đề 251, đề này không có câu chương 1). Trong mỗi chương, câu được rải qua các mục khác nhau.</p>
       <div><b class="small">Độ dài</b><div class="seg" id="es" style="margin-top:6px"><button data-v="40" class="on">40 câu · 50 phút</button><button data-v="20">20 câu · 25 phút</button></div></div>
       <label class="check"><input type="checkbox" id="ew"><span>Ưu tiên câu mình chưa làm hoặc đã sai</span></label>
       <label class="check"><input type="checkbox" id="ec" checked><span>Có câu tính chương 3 ở cuối đề (5 câu trong đề 40, 3 câu trong đề 20)</span></label>
@@ -265,7 +265,7 @@ export function kiemtra(view) {
   view.querySelector('#ego').onclick = () => startExam(es, view.querySelector('#ec').checked, view.querySelector('#ew').checked);
   view.querySelectorAll('[data-set]').forEach(b => b.onclick = () => {
     const k = b.dataset.set;
-    start({ list: QS.filter(q => q.s === k), title: SETS[k].name, mode: 'exam', minutes: SETS[k].min, back: '#kiem-tra' });
+    start({ list: SETS[k].ids ? SETS[k].ids.map(i => QID[i]).filter(Boolean) : QS.filter(q => q.s === k), title: SETS[k].name, mode: 'exam', minutes: SETS[k].min, back: '#kiem-tra' });
   });
 }
 

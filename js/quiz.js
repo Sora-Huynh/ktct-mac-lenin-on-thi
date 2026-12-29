@@ -1,7 +1,7 @@
 // Quiz sessions: practice (instant feedback), topic tests and timed papers, plus the result report.
-import { QID, SEC, secLabel, shuffle, esc, chapOf } from './data.js?v=13';
-import * as store from './store.js?v=13';
-import { toast, modal, go } from './ui.js?v=13';
+import { QID, SEC, secLabel, shuffle, esc, chapOf } from './data.js?v=14';
+import * as store from './store.js?v=14';
+import { toast, modal, go } from './ui.js?v=14';
 
 const LET = 'ABCD';
 let tick = null;
@@ -246,8 +246,8 @@ export function renderResult(view) {
   if (rd) rd.onclick = () => start({ list: wrong.map(x => x.q), title: 'Làm lại câu sai', mode: 'practice', back: s.back });
 }
 
-import { pool } from './data.js?v=13';
-const SRC = { bkel: 'Quiz BKEL', k251: 'Đề thi 251', e203: 'Đề thi', eot: 'Đề thi', gv: 'Quiz GV', gvb: 'Biến thể quiz GV', c1: 'Ngân hàng đề', tinh: 'Bài tính luyện thêm', them: 'Câu luyện thêm', gen: 'Số liệu sinh ngẫu nhiên' };
+import { pool } from './data.js?v=14';
+const SRC = { bkel: 'Quiz BKEL', k251: 'Đề thi 251', e203: 'Đề thi', eot: 'Đề thi', gv: 'Quiz GV', gvb: 'Biến thể quiz GV', c1: 'Ngân hàng đề', tinh: 'Bài tính luyện thêm', them: 'Câu luyện thêm', gem: 'Câu khó tự luyện', gen: 'Số liệu sinh ngẫu nhiên' };
 export function drillSection(sid, n = 10) {
   const list = (shuffle(pool(q => q.sec === sid)).slice(0, n));
   start({ list, title: 'Luyện: ' + secLabel(sid), mode: 'practice', back: '#muc-' + sid });

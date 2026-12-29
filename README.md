@@ -10,6 +10,7 @@ Site là web tĩnh, không cần server riêng và không cần build. Chỉ c�
   - **Lý thuyết:** chia theo mục, có mục lục. Mỗi mục mở đầu bằng khung "Ý chính", nội dung tách thành gạch đầu dòng, từ khóa tô đậm, các bẫy hay gặp có dấu ⚠. Có ô ghi chú riêng cho từng mục.
   - **Quiz ôn tập:** chọn đáp án là thấy ngay đáp án đúng, lời giải thích và liên kết tới mục lý thuyết liên quan. Quiz đã loại các câu học thuộc (năm tháng, tên người, số liệu vụn vặt).
 - **Kiểm tra theo chủ đề:** chọn chương hoặc từng mục. Câu hỏi được rải đều giữa các mục đã chọn. Sau khi nộp, trang gợi ý mục cần học lại, kèm liên kết tới đúng phần lý thuyết.
+- **Ba đề khó 40 câu** theo tỷ lệ đề 251, phần lớn là câu tình huống và tính toán do AI soạn, đã kiểm duyệt.
 - **Thi thử tính giờ:** đề 40 câu trong 50 phút (hoặc đề ngắn 20 câu), trộn ngẫu nhiên.
   - Số câu mỗi chương theo cấu trúc đề thi: chương 1 có 3 câu, chương 2 có 8, chương 3 có 12, chương 4 có 6, chương 5 có 6, chương 6 có 5.
   - Có cụm bài tính ở cuối đề, giống đề thật.
