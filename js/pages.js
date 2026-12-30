@@ -1,10 +1,10 @@
 // Views: home, chapter list, chapter theory + quiz setup, test setup, notebook, references, calc practice.
-import { videoPage } from './video.js?v=16';
-import { CH, QS, SEC, SETS, WEIGHT, QID, pool, spread, shuffle, secLabel, chapOf, esc } from './data.js?v=16';
-import { makeCluster } from './calc.js?v=16';
-import * as store from './store.js?v=16';
-import { start, current, drillSection } from './quiz.js?v=16';
-import { toast, modal, go } from './ui.js?v=16';
+import { videoPage } from './video.js?v=17';
+import { CH, QS, SEC, SETS, WEIGHT, QID, pool, spread, shuffle, secLabel, chapOf, esc } from './data.js?v=17';
+import { makeCluster } from './calc.js?v=17';
+import * as store from './store.js?v=17';
+import { start, current, drillSection } from './quiz.js?v=17';
+import { toast, modal, go } from './ui.js?v=17';
 
 const S = () => store.state();
 const strip = h => h.replace(/<[^>]+>/g, '');
@@ -186,7 +186,10 @@ function bindQuizSetup(view, c) {
 
 const isCalc = q => q.sec === 'c3-13';
 function calcPick(n, prefer, from = pool(isCalc)) {
-  const l = shuffle(from);
+  let l = shuffle(from);
+  // a short session keeps to one shared problem instead of mixing two half-done ones
+  const cx = [...new Set(l.filter(q => q.ctx).map(q => q.ctx))];
+  if (cx.length > 1 && n < from.length - 10) l = l.filter(q => !q.ctx || q.ctx === cx[0]);
   if (prefer) l.sort((a, b) => Math.floor(priority(b)) - Math.floor(priority(a)));
   return l.slice(0, n);
 }

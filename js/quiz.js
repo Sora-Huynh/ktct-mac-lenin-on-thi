@@ -1,7 +1,7 @@
 // Quiz sessions: practice (instant feedback), topic tests and timed papers, plus the result report.
-import { QID, SEC, secLabel, shuffle, esc, chapOf } from './data.js?v=16';
-import * as store from './store.js?v=16';
-import { toast, modal, go } from './ui.js?v=16';
+import { QID, SEC, secLabel, shuffle, esc, chapOf } from './data.js?v=17';
+import * as store from './store.js?v=17';
+import { toast, modal, go } from './ui.js?v=17';
 
 const LET = 'ABCD';
 let tick = null;
@@ -19,8 +19,30 @@ function mkItems(list) {
   });
 }
 
+const clusterKey = q => q.ctx || q.k || '';
+/** questions that share one problem statement stay together, in exam order, where the first of them appears */
+export function keepClusters(list) {
+  const groups = new Map(), out = [];
+  list.forEach(q => { const k = clusterKey(q); if (k) groups.has(k) ? groups.get(k).push(q) : groups.set(k, [q]); });
+  list.forEach(q => {
+    const k = clusterKey(q);
+    if (!k) out.push(q);
+    else if (groups.has(k)) { out.push(...(q.s === 'gen' ? groups.get(k) : groups.get(k).sort((a, b) => a.id - b.id))); groups.delete(k); }
+  });
+  return out;
+}
+
+/** " (dùng cho câu 5–8)" when neighbours share the same problem */
+function clusterRange(s, i) {
+  const c = Qof(s.items[i]).ctx; let a = i, b = i;
+  while (a > 0 && Qof(s.items[a - 1])?.ctx === c) a--;
+  while (b < s.items.length - 1 && Qof(s.items[b + 1])?.ctx === c) b++;
+  return b > a ? ` (dùng cho câu ${a + 1}–${b + 1})` : '';
+}
+
 export function start({ list, title, mode = 'practice', minutes = 0, back = '#kiem-tra', kind = '' }) {
   if (!list.length) { toast('Không có câu hỏi phù hợp.'); return; }
+  list = keepClusters(list);
   const s = {
     mode, title, kind, back, items: mkItems(list), ans: Array(list.length).fill(null),
     flags: [], cur: 0, start: Date.now(), limit: minutes * 60, done: false, recorded: [],
@@ -94,7 +116,7 @@ export function renderSession(view) {
       <div class="row mute small" style="justify-content:space-between;margin-bottom:10px">
         <span>Câu ${i + 1} / ${n}</span><span>${esc(chapOf(q.c)?.title ? 'Chương ' + q.c : '')}${q.calc ? ' · bài tính' : ''}${SRC[q.s] ? ' · ' + SRC[q.s] : ''}${q.also ? ' · có trong đề 251' : ''}${q.bk ? ' · có trong BKEL' : ''}</span>
       </div>
-      ${q.ctx ? `<div class="ctx"><b>Bài toán:</b> ${esc(q.ctx)}</div>` : ''}
+      ${q.ctx ? `<div class="ctx"><b>Bài toán${clusterRange(s, i)}:</b> ${esc(q.ctx)}</div>` : ''}
       <div class="qtext">${esc(q.q)}</div>
       <div class="opts" id="opts">${opts}</div>
       ${explain}
@@ -246,7 +268,7 @@ export function renderResult(view) {
   if (rd) rd.onclick = () => start({ list: wrong.map(x => x.q), title: 'Làm lại câu sai', mode: 'practice', back: s.back });
 }
 
-import { pool } from './data.js?v=16';
+import { pool } from './data.js?v=17';
 const SRC = { bkel: 'Quiz BKEL', k251: 'Đề thi 251', e203: 'Đề thi', eot: 'Đề thi', gv: 'Quiz GV', gvb: 'Biến thể quiz GV', c1: 'Ngân hàng đề', tinh: 'Bài tính luyện thêm', them: 'Câu luyện thêm', gem: 'Câu khó tự luyện', tk: 'Tham khảo trường khác', gen: 'Số liệu sinh ngẫu nhiên' };
 export function drillSection(sid, n = 10) {
   const list = (shuffle(pool(q => q.sec === sid)).slice(0, n));
