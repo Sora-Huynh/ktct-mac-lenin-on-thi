@@ -10,9 +10,9 @@ Site là web tĩnh, không cần server riêng và không cần build. Chỉ c�
   - **Lý thuyết:** chia theo mục, có mục lục. Mỗi mục mở đầu bằng khung "Ý chính", nội dung tách thành gạch đầu dòng, từ khóa tô đậm, các bẫy hay gặp có dấu ⚠. Có ô ghi chú riêng cho từng mục.
   - **Quiz ôn tập:** chọn đáp án là thấy ngay đáp án đúng, lời giải thích và liên kết tới mục lý thuyết liên quan. Quiz đã loại các câu học thuộc (năm tháng, tên người, số liệu vụn vặt).
 - **Kiểm tra theo chủ đề:** chọn chương hoặc từng mục. Câu hỏi được rải đều giữa các mục đã chọn. Sau khi nộp, trang gợi ý mục cần học lại, kèm liên kết tới đúng phần lý thuyết.
-- **Ba đề khó 40 câu** theo tỷ lệ đề 251, phần lớn là câu tình huống và tính toán do AI soạn, đã kiểm duyệt.
+- **Hai đề tổng hợp 40 câu** theo tỷ lệ đề 251, lấy từ đề thi, quiz GV và quiz BKEL.
 - **Thi thử tính giờ:** đề 40 câu trong 50 phút (hoặc đề ngắn 20 câu), trộn ngẫu nhiên.
-  - Số câu mỗi chương theo cấu trúc đề thi: chương 1 có 3 câu, chương 2 có 8, chương 3 có 12, chương 4 có 6, chương 5 có 6, chương 6 có 5.
+  - Số câu mỗi chương theo cấu trúc đề thi: chương 2 có 24 câu, chương 3 có 9, chương 4 có 3, chương 5 có 3, chương 6 có 1.
   - Có cụm bài tính ở cuối đề, giống đề thật.
 - **Đề có sẵn:** hai đề thi mẫu, giữ nguyên thứ tự câu.
 - **Bài tính chương 3:** cụm bài tính hai quá trình sản xuất có tích lũy như phần bài tính cuối đề thi. Mỗi lần mở là một bộ số liệu mới, có lời giải từng bước.
@@ -49,7 +49,7 @@ js/ui.js              toast, hộp xác nhận
 data/chapters.json    lý thuyết 6 chương, chia theo mục
 data/videos.json      mục lục và đường dẫn video từng chương
 videos/               video bài giảng (720p) và PDF từng chương
-data/questions.json   bộ câu hỏi: đề thi chính thức, quiz của giảng viên và biến thể đã kiểm duyệt (mỗi câu gắn với một mục lý thuyết)
+data/questions.json   bộ câu hỏi: đề thi, quiz của giảng viên và quiz BKEL; câu có `old: 1` đã ngừng dùng (mỗi câu gắn với một mục lý thuyết)
 ```
 
 ### Định dạng một câu hỏi
@@ -62,6 +62,6 @@ data/questions.json   bộ câu hỏi: đề thi chính thức, quiz của giả
 Các trường thêm:
 
 - `rote: 1`: câu học thuộc, bị loại khỏi quiz và đề thi thử.
-- `calc` và `ctx`: câu tính, `ctx` là đề bài chung nếu câu thuộc một cụm. Nguồn `tinh` là câu tự soạn để luyện thêm.
+- `calc` và `ctx`: câu tính, `ctx` là đề bài chung nếu câu thuộc một cụm.
 
 > Tài liệu dùng cho mục đích học tập cá nhân. Đáp án có thể còn sai sót; nếu thấy lỗi, hãy mở issue.
