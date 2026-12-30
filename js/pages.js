@@ -1,10 +1,10 @@
 // Views: home, chapter list, chapter theory + quiz setup, test setup, notebook, references, calc practice.
-import { videoPage } from './video.js?v=15';
-import { CH, QS, SEC, SETS, WEIGHT, QID, pool, spread, shuffle, secLabel, chapOf, esc } from './data.js?v=15';
-import { makeCluster } from './calc.js?v=15';
-import * as store from './store.js?v=15';
-import { start, current, drillSection } from './quiz.js?v=15';
-import { toast, modal, go } from './ui.js?v=15';
+import { videoPage } from './video.js?v=16';
+import { CH, QS, SEC, SETS, WEIGHT, QID, pool, spread, shuffle, secLabel, chapOf, esc } from './data.js?v=16';
+import { makeCluster } from './calc.js?v=16';
+import * as store from './store.js?v=16';
+import { start, current, drillSection } from './quiz.js?v=16';
+import { toast, modal, go } from './ui.js?v=16';
 
 const S = () => store.state();
 const strip = h => h.replace(/<[^>]+>/g, '');
@@ -241,6 +241,7 @@ export function kiemtra(view) {
       <hr style="border:0;border-top:1px solid var(--line);width:100%">
       <h3 style="margin:0">Đề có sẵn</h3>
       <div class="row" style="justify-content:space-between"><div><b>Bài tính chương 3</b><div class="small mute">Cụm 10 câu, số liệu mới mỗi lần, có lời giải</div></div><a class="btn ghost sm" href="#bai-tinh">Luyện</a></div>
+      <div class="row" style="justify-content:space-between"><div><b>Câu chọn lọc thêm</b><div class="small mute">${QS.filter(q => q.s === 'tk').length} câu tham khảo từ ngân hàng trường khác, đã lọc theo chủ đề đề 251 và quiz GV. Mỗi lượt 20 câu, có giải thích</div></div><button class="btn ghost sm" id="gotk">Luyện</button></div>
       ${Object.entries(SETS).map(([k, v]) => `<div class="row" style="justify-content:space-between"><div><b>${esc(v.name)}</b><div class="small mute">${esc(v.desc)} · giữ nguyên thứ tự</div></div><button class="btn ghost sm" data-set="${k}">Làm đề</button></div>`).join('')}
     </div>
   </div>
@@ -263,6 +264,7 @@ export function kiemtra(view) {
     start({ list: shuffle(pick), title: `Kiểm tra chủ đề: chương ${chs.join(', ')}`, mode: 'test', minutes: tt ? Math.round(pick.length * 1.25) : 0, back: '#kiem-tra' });
   };
   view.querySelector('#ego').onclick = () => startExam(es, view.querySelector('#ec').checked, view.querySelector('#ew').checked);
+  view.querySelector('#gotk').onclick = () => start({ list: calcPick(20, true, QS.filter(q => q.s === 'tk')), title: 'Câu chọn lọc thêm', mode: 'practice', back: '#kiem-tra' });
   view.querySelectorAll('[data-set]').forEach(b => b.onclick = () => {
     const k = b.dataset.set;
     start({ list: SETS[k].ids ? SETS[k].ids.map(i => QID[i]).filter(Boolean) : QS.filter(q => q.s === k), title: SETS[k].name, mode: 'exam', minutes: SETS[k].min, back: '#kiem-tra' });
