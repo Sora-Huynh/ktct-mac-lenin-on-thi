@@ -1,10 +1,10 @@
 // Views: home, chapter list, chapter theory + quiz setup, test setup, notebook, references, calc practice.
-import { videoPage } from './video.js?v=18';
-import { CH, QS, SEC, SETS, WEIGHT, QID, pool, spread, shuffle, secLabel, chapOf, esc } from './data.js?v=18';
-import { makeCluster } from './calc.js?v=18';
-import * as store from './store.js?v=18';
-import { start, current, drillSection } from './quiz.js?v=18';
-import { toast, modal, go } from './ui.js?v=18';
+import { videoPage } from './video.js?v=19';
+import { CH, LESSONS, QS, SEC, SETS, WEIGHT, QID, pool, spread, shuffle, secLabel, chapOf, esc } from './data.js?v=19';
+import { makeCluster } from './calc.js?v=19';
+import * as store from './store.js?v=19';
+import { start, current, drillSection } from './quiz.js?v=19';
+import { toast, modal, go } from './ui.js?v=19';
 
 const S = () => store.state();
 const strip = h => h.replace(/<[^>]+>/g, '');
@@ -147,10 +147,17 @@ function quizSetup(c) {
     if (!k) return '';
     return `<label class="check"><input type="checkbox" value="${s.id}" checked><span>${s.no} ${esc(s.title)} <span class="mute small">(${k} câu${openWrongIn(s.id) ? `, sai ${openWrongIn(s.id)}` : ''})</span></span></label>`;
   }).join('');
-  return `<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))">
+  const lessons = (LESSONS[c.n] || []).map((l, k) => {
+    const done = l.ids.filter(i => store.stat(i)).length, bad = l.ids.filter(i => store.isOpenWrong(i)).length;
+    const note = !done ? 'chưa làm' : `đã làm ${done}/${l.ids.length}${bad ? `, còn sai ${bad}` : done === l.ids.length ? ', đúng hết' : ''}`;
+    return `<div class="row" style="justify-content:space-between;gap:10px"><div style="flex:1 1 200px"><b>Bài ${k + 1}. ${esc(l.name)}</b><div class="small mute">${l.ids.length} câu · ${note}</div></div><button class="btn ${done === l.ids.length && !bad ? 'ghost ' : ''}sm" data-lesson="${k}">${done ? 'Làm lại' : 'Làm bài'}</button></div>`;
+  }).join('');
+  return `<div class="card opts-form" style="margin-bottom:16px"><h3 style="margin:0">Quiz ôn tập chương ${c.n}</h3>
+      <p class="small mute" style="margin:0">Làm lần lượt từng bài. Câu trong đề thi, quiz GV và BKEL được xếp trước, phần còn lại là câu luyện thêm vừa sức. Chọn xong là thấy ngay đáp án và giải thích.</p>${lessons}</div>
+    <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))">
     <div class="card opts-form" id="qs">
-      <h3 style="margin:0">Quiz ôn tập chương ${c.n}</h3>
-      <p class="small mute" style="margin:0">Chọn xong là thấy ngay đáp án, giải thích và mục lý thuyết liên quan. Kết quả được lưu vào sổ câu sai.</p>
+      <h3 style="margin:0">Tự chọn câu hỏi</h3>
+      <p class="small mute" style="margin:0">Lấy ngẫu nhiên theo mục bạn tick. Chọn xong là thấy ngay đáp án, giải thích và mục lý thuyết liên quan. Kết quả được lưu vào sổ câu sai.</p>
       <div><b class="small">Số câu</b><div class="seg" id="num" style="margin-top:6px">${[10, 20, 30, 0].map((x, i) => `<button data-v="${x}" class="${i === 0 ? 'on' : ''}">${x || 'Tất cả'}</button>`).join('')}</div></div>
       <label class="check"><input type="checkbox" id="prefw"><span>Ưu tiên câu mình chưa làm hoặc đã sai</span></label>
       <button class="btn" id="go">Bắt đầu quiz</button>
@@ -168,6 +175,10 @@ function bindQuizSetup(view, c) {
   const boxes = () => [...view.querySelectorAll('#secs input')];
   view.querySelector('#all').onclick = () => boxes().forEach(b => b.checked = true);
   view.querySelector('#none').onclick = () => boxes().forEach(b => b.checked = false);
+  view.querySelectorAll('[data-lesson]').forEach(b => b.onclick = () => {
+    const l = LESSONS[c.n][+b.dataset.lesson];
+    start({ list: l.ids.map(i => QID[i]).filter(Boolean), title: `Chương ${c.n} · Bài ${+b.dataset.lesson + 1}. ${l.name}`, mode: 'practice', back: `#quiz-c${c.n}` });
+  });
   const gc = view.querySelector('#gocalc');
   if (gc) gc.onclick = () => start({ list: calcPick(10, true), title: 'Luyện bài tính chương 3', mode: 'practice', back: '#quiz-c3' });
   view.querySelector('#go').onclick = () => {
@@ -244,7 +255,7 @@ export function kiemtra(view) {
       <hr style="border:0;border-top:1px solid var(--line);width:100%">
       <h3 style="margin:0">Đề có sẵn</h3>
       <div class="row" style="justify-content:space-between"><div><b>Bài tính chương 3</b><div class="small mute">Cụm 10 câu, số liệu mới mỗi lần, có lời giải</div></div><a class="btn ghost sm" href="#bai-tinh">Luyện</a></div>
-      <div class="row" style="justify-content:space-between"><div><b>Câu chọn lọc thêm</b><div class="small mute">${QS.filter(q => q.s === 'tk').length} câu tham khảo từ ngân hàng trường khác, đã lọc theo chủ đề đề 251 và quiz GV. Mỗi lượt 20 câu, có giải thích</div></div><button class="btn ghost sm" id="gotk">Luyện</button></div>
+      <div class="row" style="justify-content:space-between"><div><b>Câu chọn lọc thêm</b><div class="small mute">${QS.filter(q => q.s === 'tk' && !q.old).length} câu tham khảo từ ngân hàng trường khác, đã lọc theo chủ đề đề 251 và quiz GV. Mỗi lượt 20 câu, có giải thích</div></div><button class="btn ghost sm" id="gotk">Luyện</button></div>
       ${Object.entries(SETS).map(([k, v]) => `<div class="row" style="justify-content:space-between"><div><b>${esc(v.name)}</b><div class="small mute">${esc(v.desc)} · giữ nguyên thứ tự</div></div><button class="btn ghost sm" data-set="${k}">Làm đề</button></div>`).join('')}
     </div>
   </div>
@@ -267,7 +278,7 @@ export function kiemtra(view) {
     start({ list: shuffle(pick), title: `Kiểm tra chủ đề: chương ${chs.join(', ')}`, mode: 'test', minutes: tt ? Math.round(pick.length * 1.25) : 0, back: '#kiem-tra' });
   };
   view.querySelector('#ego').onclick = () => startExam(es, view.querySelector('#ec').checked, view.querySelector('#ew').checked);
-  view.querySelector('#gotk').onclick = () => start({ list: calcPick(20, true, QS.filter(q => q.s === 'tk')), title: 'Câu chọn lọc thêm', mode: 'practice', back: '#kiem-tra' });
+  view.querySelector('#gotk').onclick = () => start({ list: calcPick(20, true, QS.filter(q => q.s === 'tk' && !q.old)), title: 'Câu chọn lọc thêm', mode: 'practice', back: '#kiem-tra' });
   view.querySelectorAll('[data-set]').forEach(b => b.onclick = () => {
     const k = b.dataset.set;
     start({ list: SETS[k].ids ? SETS[k].ids.map(i => QID[i]).filter(Boolean) : QS.filter(q => q.s === k), title: SETS[k].name, mode: 'exam', minutes: SETS[k].min, back: '#kiem-tra' });

@@ -1,13 +1,14 @@
 // Loads chapters + questions and offers lookups and question pools.
 export let CH = [];      // chapters with sections
+export let LESSONS = {};   // chapter -> fixed review quizzes [{name, ids}]
 export let QS = [];      // all questions
 export const SEC = {};   // section id -> {id,no,title,chap}
 export const QID = {};   // question id -> question
 
 export const SETS = {
-  kho1: { name: 'Đề khó số 1', desc: '40 câu theo tỷ lệ đề 251, 5 câu tính nằm xen kẽ', min: 50, ids: [2002, 6034, 6015, 6089, 2012, 6026, 6052, 6086, 6004, 6063, 6079, 6094, 6077, 6080, 6070, 6046, 6011, 6016, 6067, 6047, 6056, 6027, 6049, 6088, 6020, 6062, 6097, 6029, 1052, 6001, 1080, 6007, 6045, 6051, 1048, 6072, 6032, 6024, 1000, 2022] },
-  kho2: { name: 'Đề khó số 2', desc: '40 câu theo tỷ lệ đề 251, 4 câu tính nằm xen kẽ', min: 50, ids: [6073, 6084, 6065, 6074, 6009, 6010, 2007, 6057, 6025, 6098, 6078, 6090, 6005, 2010, 6021, 6044, 6061, 6040, 6012, 6066, 6043, 6048, 6008, 2037, 6064, 2026, 6096, 6083, 6039, 6082, 6019, 6091, 2020, 6018, 6041, 2023, 6028, 2019, 6055, 6036] },
-  kho3: { name: 'Đề khó số 3', desc: '40 câu theo tỷ lệ đề 251, 4 câu tính nằm xen kẽ', min: 50, ids: [2025, 2027, 1008, 6000, 6093, 6033, 6054, 6030, 6038, 6085, 6095, 6076, 2040, 6060, 2001, 6037, 6075, 2038, 6068, 2021, 6017, 6022, 6003, 6071, 6053, 6069, 6042, 6002, 6035, 6099, 6092, 6013, 6050, 6006, 6031, 6087, 6023, 6058, 6081, 6014] },
+  kho1: { name: 'Đề khó số 1', desc: '40 câu theo tỷ lệ đề 251, đã giảm độ khó, 5 câu tính nằm xen kẽ', min: 50, ids: [2002, 6034, 6015, 6089, 2012, 6026, 6052, 6086, 6204, 6223, 6079, 6094, 6077, 6080, 6070, 6046, 6011, 6016, 6067, 6047, 6218, 6027, 6049, 6088, 6020, 6222, 6097, 6029, 1052, 6201, 1080, 6206, 6045, 6051, 1048, 6072, 6032, 6024, 1000, 2022] },
+  kho2: { name: 'Đề khó số 2', desc: '40 câu theo tỷ lệ đề 251, đã giảm độ khó, 4 câu tính nằm xen kẽ', min: 50, ids: [6073, 6084, 6065, 6074, 6009, 6010, 2007, 6225, 6025, 6098, 6078, 6090, 6209, 2010, 6021, 6044, 6221, 6213, 6012, 6066, 6043, 6048, 6207, 2037, 6224, 2026, 6096, 6083, 6212, 6082, 6019, 6091, 2020, 6018, 6214, 2023, 6028, 2019, 6217, 6036] },
+  kho3: { name: 'Đề khó số 3', desc: '40 câu theo tỷ lệ đề 251, đã giảm độ khó, 4 câu tính nằm xen kẽ', min: 50, ids: [2025, 2027, 1008, 6200, 6093, 6033, 6216, 6030, 6211, 6085, 6095, 6076, 2040, 6220, 2001, 6210, 6075, 2038, 6068, 2021, 6017, 6022, 6203, 6071, 6215, 6069, 6042, 6202, 6035, 6099, 6092, 6208, 6050, 6205, 6031, 6087, 6023, 6219, 6081, 6014] },
   k251: { name: 'Đề thi cuối kỳ 251', desc: '27/40 câu đọc được, gồm 4 câu tính', min: 34 },
   bkel: { name: 'Quiz BKEL (LMS trường)', desc: '41 câu, đủ 6 chương', min: 50 },
   e203: { name: 'Đề thi mẫu số 1', desc: '40 câu, gồm cụm 10 câu tính', min: 50 },
@@ -19,7 +20,7 @@ export const WEIGHT = { 1: 0, 2: 24, 3: 9, 4: 3, 5: 3, 6: 1 };
 
 export async function load(onProgress) {
   const get = async (u) => {
-    const r = await fetch(u + '?v=18');
+    const r = await fetch(u + '?v=19');
     if (!r.ok) throw new Error(u + ' ' + r.status);
     return r.json();
   };
@@ -27,6 +28,7 @@ export async function load(onProgress) {
   CH = await get('data/chapters.json');
   onProgress && onProgress('Đang tải bộ câu hỏi…');
   QS = await get('data/questions.json');
+  LESSONS = await get('data/quizzes.json');
   for (const c of CH) for (const s of c.sections) SEC[s.id] = { ...s, chap: c.n };
   for (const q of QS) QID[q.id] = q;
 }

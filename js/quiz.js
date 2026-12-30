@@ -1,7 +1,7 @@
 // Quiz sessions: practice (instant feedback), topic tests and timed papers, plus the result report.
-import { QID, SEC, secLabel, shuffle, esc, chapOf } from './data.js?v=18';
-import * as store from './store.js?v=18';
-import { toast, modal, go } from './ui.js?v=18';
+import { QID, SEC, secLabel, shuffle, esc, chapOf } from './data.js?v=19';
+import * as store from './store.js?v=19';
+import { toast, modal, go } from './ui.js?v=19';
 
 const LET = 'ABCD';
 let tick = null;
@@ -268,7 +268,7 @@ export function renderResult(view) {
   if (rd) rd.onclick = () => start({ list: wrong.map(x => x.q), title: 'Làm lại câu sai', mode: 'practice', back: s.back });
 }
 
-import { pool } from './data.js?v=18';
+import { pool } from './data.js?v=19';
 const SRC = { bkel: 'Quiz BKEL', k251: 'Đề thi 251', e203: 'Đề thi', eot: 'Đề thi', gv: 'Quiz GV', gvb: 'Biến thể quiz GV', c1: 'Ngân hàng đề', tinh: 'Bài tính luyện thêm', them: 'Câu luyện thêm', gem: 'Câu khó tự luyện', tk: 'Tham khảo trường khác', gen: 'Số liệu sinh ngẫu nhiên' };
 export function drillSection(sid, n = 10) {
   const list = (shuffle(pool(q => q.sec === sid)).slice(0, n));
