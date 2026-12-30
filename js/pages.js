@@ -1,10 +1,10 @@
 // Views: home, chapter list, chapter theory + quiz setup, test setup, notebook, references, calc practice.
-import { videoPage } from './video.js?v=17';
-import { CH, QS, SEC, SETS, WEIGHT, QID, pool, spread, shuffle, secLabel, chapOf, esc } from './data.js?v=17';
-import { makeCluster } from './calc.js?v=17';
-import * as store from './store.js?v=17';
-import { start, current, drillSection } from './quiz.js?v=17';
-import { toast, modal, go } from './ui.js?v=17';
+import { videoPage } from './video.js?v=18';
+import { CH, QS, SEC, SETS, WEIGHT, QID, pool, spread, shuffle, secLabel, chapOf, esc } from './data.js?v=18';
+import { makeCluster } from './calc.js?v=18';
+import * as store from './store.js?v=18';
+import { start, current, drillSection } from './quiz.js?v=18';
+import { toast, modal, go } from './ui.js?v=18';
 
 const S = () => store.state();
 const strip = h => h.replace(/<[^>]+>/g, '');

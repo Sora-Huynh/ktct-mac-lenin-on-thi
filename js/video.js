@@ -1,6 +1,6 @@
 // Video lectures: one player per chapter, a clickable outline (from data/videos.json) and resume position.
-import { CH, esc } from './data.js?v=17';
-import { getVid, setVid } from './store.js?v=17';
+import { CH, esc } from './data.js?v=18';
+import { getVid, setVid } from './store.js?v=18';
 
 let META = null;
 const getPos = getVid, setPos = setVid;
@@ -11,7 +11,7 @@ export async function videoPage(view, ch, head, part) {
   const ex = EXTRA[ch], n = ex && part === 't' ? ex.k : ch;
   view.innerHTML = head + '<p class="mute">Đang tải video…</p>';
   if (!META) {
-    try { META = await (await fetch('data/videos.json?v=17')).json(); }
+    try { META = await (await fetch('data/videos.json?v=18')).json(); }
     catch (e) { view.innerHTML = head + '<div class="empty">Không tải được danh sách video.</div>'; return; }
   }
   if (ex && META[ex.k]) head += `<div class="seg" style="margin-bottom:14px"><button type="button" class="${n === ch ? 'on' : ''}" data-go="video-c${ch}">${ex.main}</button><button type="button" class="${n !== ch ? 'on' : ''}" data-go="${ex.hash}">${ex.name}</button></div>`;
