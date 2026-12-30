@@ -1,6 +1,6 @@
 // Generator for the exam's calculation cluster (cụm câu cuối đề):
 // one firm, two production periods, part of m accumulated with the same c/v.
-import { shuffle } from './data.js?v=22';
+import { shuffle } from './data.js?v=23';
 
 const R = a => a[Math.floor(Math.random() * a.length)];
 const vi = x => Number.isInteger(x) ? x.toLocaleString('vi-VN') : x.toLocaleString("vi-VN", { maximumFractionDigits: 2 });

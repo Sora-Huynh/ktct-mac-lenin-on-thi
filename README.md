@@ -49,7 +49,7 @@ js/ui.js              toast, hộp xác nhận
 data/chapters.json    lý thuyết 6 chương, chia theo mục
 data/videos.json      mục lục và đường dẫn video từng chương
 videos/               video bài giảng (720p) và PDF từng chương
-data/questions.json   bộ câu hỏi: đề thi, quiz của giảng viên và quiz BKEL; câu có `old: 1` đã ngừng dùng (mỗi câu gắn với một mục lý thuyết)
+data/questions.json   bộ câu hỏi: đề thi, quiz của giảng viên, quiz BKEL và câu luyện thêm cùng kiểu; câu có `old: 1` đã ngừng dùng (mỗi câu gắn với một mục lý thuyết)
 ```
 
 ### Định dạng một câu hỏi

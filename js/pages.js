@@ -1,10 +1,10 @@
 // Views: home, chapter list, chapter theory + quiz setup, test setup, notebook, references, calc practice.
-import { videoPage } from './video.js?v=22';
-import { CH, LESSONS, QS, SEC, SETS, WEIGHT, QID, pool, spread, shuffle, secLabel, chapOf, esc } from './data.js?v=22';
-import { makeCluster } from './calc.js?v=22';
-import * as store from './store.js?v=22';
-import { start, current, drillSection } from './quiz.js?v=22';
-import { toast, modal, go } from './ui.js?v=22';
+import { videoPage } from './video.js?v=23';
+import { CH, LESSONS, QS, SEC, SETS, WEIGHT, QID, pool, spread, shuffle, secLabel, chapOf, esc } from './data.js?v=23';
+import { makeCluster } from './calc.js?v=23';
+import * as store from './store.js?v=23';
+import { start, current, drillSection } from './quiz.js?v=23';
+import { toast, modal, go } from './ui.js?v=23';
 
 const S = () => store.state();
 const strip = h => h.replace(/<[^>]+>/g, '');
@@ -38,7 +38,7 @@ export function home(view) {
   <section class="hero"><div class="in">
     <div>
       <h1>Ôn thi cuối kỳ<br>Kinh tế chính trị Mác-Lênin</h1>
-      <p>Đề thi 40 câu trắc nghiệm trong 50 phút, đóng tài liệu, chương 2 và 3 chiếm nhiều câu nhất. Trang này gom lý thuyết 6 chương, ${pool().length} câu hỏi (chỉ lấy từ đề thi, quiz của giảng viên và quiz BKEL), video bài giảng từng chương và đề thi thử có tính giờ.</p>
+      <p>Đề thi 40 câu trắc nghiệm trong 50 phút, đóng tài liệu, chương 2 và 3 chiếm nhiều câu nhất. Trang này gom lý thuyết 6 chương, ${pool().length} câu hỏi (từ đề thi, quiz của giảng viên, quiz BKEL và câu luyện thêm cùng kiểu), video bài giảng từng chương và đề thi thử có tính giờ.</p>
       <div class="row" style="margin-top:18px">
         <button class="btn" id="go-exam">Thi thử 40 câu · 50 phút</button>
         <a class="btn ghost" href="#on-tap">Ôn tập theo chương</a>
@@ -76,7 +76,7 @@ export function home(view) {
 /* ------------------------------------------------------------------ chapters */
 export function ontap(view) {
   view.innerHTML = `<div style="margin-top:26px"><h1>Ôn tập theo chương</h1>
-    <p class="mute">Mỗi chương có hai phần: <b>lý thuyết</b> chia theo mục (ý chính tô vàng, chữ đậm là từ khóa) và <b>quiz ôn tập</b> chỉ gồm câu trong đề thi, quiz của giảng viên và quiz BKEL.</p></div>
+    <p class="mute">Mỗi chương có hai phần: <b>lý thuyết</b> chia theo mục (ý chính tô vàng, chữ đậm là từ khóa) và <b>quiz ôn tập</b> gồm câu trong đề thi, quiz của giảng viên, quiz BKEL và câu luyện thêm cùng kiểu (mỗi câu có ghi nguồn).</p></div>
   <div class="grid" style="margin-top:18px">${CH.map(c => {
     const n = pool(q => q.c === c.n).length, a = chapAcc(c.n), p = pctOf(a);
     return `<div class="card chap"><div class="row" style="justify-content:space-between"><span class="no">${c.n}</span><span class="chip">${n} câu</span></div>
@@ -153,7 +153,7 @@ function quizSetup(c) {
     return `<div class="row" style="justify-content:space-between;gap:10px"><div style="flex:1 1 200px"><b>Bài ${k + 1}. ${esc(l.name)}</b><div class="small mute">${l.ids.length} câu · ${note}</div></div><button class="btn ${done === l.ids.length && !bad ? 'ghost ' : ''}sm" data-lesson="${k}">${done ? 'Làm lại' : 'Làm bài'}</button></div>`;
   }).join('');
   return `<div class="card opts-form" style="margin-bottom:16px"><h3 style="margin:0">Quiz ôn tập chương ${c.n}</h3>
-      <p class="small mute" style="margin:0">Làm lần lượt từng bài. Toàn bộ câu lấy từ đề thi, quiz GV và quiz BKEL. Chọn xong là thấy ngay đáp án và giải thích.</p>${lessons}</div>
+      <p class="small mute" style="margin:0">Làm lần lượt từng bài. Các bài đầu lấy từ đề thi, quiz GV và quiz BKEL; bài "Luyện thêm" gồm câu cùng kiểu. Chọn xong là thấy ngay đáp án và giải thích.</p>${lessons}</div>
     <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))">
     <div class="card opts-form" id="qs">
       <h3 style="margin:0">Tự chọn câu hỏi</h3>
@@ -161,7 +161,7 @@ function quizSetup(c) {
       <div><b class="small">Số câu</b><div class="seg" id="num" style="margin-top:6px">${[10, 20, 30, 0].map((x, i) => `<button data-v="${x}" class="${i === 0 ? 'on' : ''}">${x || 'Tất cả'}</button>`).join('')}</div></div>
       <label class="check"><input type="checkbox" id="prefw"><span>Ưu tiên câu mình chưa làm hoặc đã sai</span></label>
       <button class="btn" id="go">Bắt đầu quiz</button>
-      ${c.n === 3 ? `<div class="card" style="background:var(--bg)"><b>Chỉ luyện bài tính</b><p class="small mute" style="margin:4px 0 10px">${pool(isCalc).length} câu tính trong đề thi và quiz GV, hoặc cụm 10 câu như cuối đề thi với số liệu mới mỗi lần.</p><div class="row"><button class="btn sm" id="gocalc">Luyện 10 câu tính</button><a class="btn ghost sm" href="#bai-tinh">Cụm 10 câu</a><a class="btn ghost sm" href="#video-c3-tinh">Video dạy tính</a></div></div>` : ''}
+      ${c.n === 3 ? `<div class="card" style="background:var(--bg)"><b>Chỉ luyện bài tính</b><p class="small mute" style="margin:4px 0 10px">${pool(isCalc).length} câu tính (đề thi, quiz GV và câu cùng dạng), hoặc cụm 10 câu như cuối đề thi với số liệu mới mỗi lần.</p><div class="row"><button class="btn sm" id="gocalc">Luyện 10 câu tính</button><a class="btn ghost sm" href="#bai-tinh">Cụm 10 câu</a><a class="btn ghost sm" href="#video-c3-tinh">Video dạy tính</a></div></div>` : ''}
     </div>
     <div class="card"><b class="small">Mục kiến thức</b>
       <div class="row small" style="margin:6px 0"><button class="btn ghost sm" id="all">Chọn hết</button><button class="btn ghost sm" id="none">Bỏ chọn</button></div>

@@ -19,7 +19,7 @@ export const WEIGHT = { 1: 0, 2: 24, 3: 9, 4: 3, 5: 3, 6: 1 };
 
 export async function load(onProgress) {
   const get = async (u) => {
-    const r = await fetch(u + '?v=22');
+    const r = await fetch(u + '?v=23');
     if (!r.ok) throw new Error(u + ' ' + r.status);
     return r.json();
   };

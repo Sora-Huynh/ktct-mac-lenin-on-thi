@@ -1,5 +1,5 @@
 // Small UI helpers: route change, toast, in-page confirm dialog.
-import { esc } from './data.js?v=22';
+import { esc } from './data.js?v=23';
 
 export function go(name, replace = false) {
   if (location.hash === '#' + name) window.dispatchEvent(new HashChangeEvent('hashchange'));
