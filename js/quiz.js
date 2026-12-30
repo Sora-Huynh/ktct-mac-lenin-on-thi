@@ -1,7 +1,7 @@
 // Quiz sessions: practice (instant feedback), topic tests and timed papers, plus the result report.
-import { QID, SEC, secLabel, shuffle, esc, chapOf } from './data.js?v=19';
-import * as store from './store.js?v=19';
-import { toast, modal, go } from './ui.js?v=19';
+import { QID, SEC, secLabel, shuffle, esc, chapOf } from './data.js?v=20';
+import * as store from './store.js?v=20';
+import { toast, modal, go } from './ui.js?v=20';
 
 const LET = 'ABCD';
 let tick = null;
@@ -53,9 +53,10 @@ export function start({ list, title, mode = 'practice', minutes = 0, back = '#ki
 
 export const current = () => {
   const x = store.state().sess;
-  if (x && x.items && x.items.some(it => !Qof(it))) {
+  const gone = (it, k) => !Qof(it) || (x.mode === 'practice' && Qof(it).old && x.ans[k] == null);   // retired and not answered yet
+  if (x && x.items && x.items.some(gone)) {
     // a site update removed some questions: drop only those, keep every other answer
-    const keep = x.items.map((it, k) => k).filter(k => Qof(x.items[k]));
+    const keep = x.items.map((it, k) => k).filter(k => !gone(x.items[k], k));
     if (!keep.length) { store.setSession(null); return null; }
     const at = k => keep.indexOf(k);
     x.items = keep.map(k => x.items[k]); x.ans = keep.map(k => x.ans[k]);
@@ -268,7 +269,7 @@ export function renderResult(view) {
   if (rd) rd.onclick = () => start({ list: wrong.map(x => x.q), title: 'Làm lại câu sai', mode: 'practice', back: s.back });
 }
 
-import { pool } from './data.js?v=19';
+import { pool } from './data.js?v=20';
 const SRC = { bkel: 'Quiz BKEL', k251: 'Đề thi 251', e203: 'Đề thi', eot: 'Đề thi', gv: 'Quiz GV', gvb: 'Biến thể quiz GV', c1: 'Ngân hàng đề', tinh: 'Bài tính luyện thêm', them: 'Câu luyện thêm', gem: 'Câu khó tự luyện', tk: 'Tham khảo trường khác', gen: 'Số liệu sinh ngẫu nhiên' };
 export function drillSection(sid, n = 10) {
   const list = (shuffle(pool(q => q.sec === sid)).slice(0, n));
